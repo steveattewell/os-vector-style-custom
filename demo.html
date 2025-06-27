@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <title>OS Vector Tile API | Example Custom Style | MapLibre GL JS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/OrdnanceSurvey/os-api-branding@0.3.1/os-api-branding.css" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.css" />
+    <style>
+        body { margin:0; padding:0; }
+        #map { position:absolute; top:0; bottom:0; width:100%; }
+    </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script src="https://cdn.jsdelivr.net/gh/OrdnanceSurvey/os-api-branding@0.3.1/os-api-branding.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.js"></script>
+<script src="api/templates/config.js"></script>
+<script>
+
+    const apiKey = config.apiKey;
+
+    // Define the custom JSON style.
+    // More styles can be found at https://github.com/OrdnanceSurvey/OS-Vector-Tile-API-Stylesheets.
+    const customStyleJson = 'http://127.0.0.1:5000/shaded_style?restyle=%5B%7B%22background_colour%22%3A%22255%2C255%2C0%22%2C%22foreground_colour%22%3A%22255%2C0%2C0%22%2C%22target_layer%22%3A%22building%22%7D%2C%7B%22background_colour%22%3A%22255%2C255%2C255%22%2C%22foreground_colour%22%3A%220%2C0%2C255%22%2C%22target_layer%22%3A%22road%22%7D%5D';
+
+    // Initialize the map object.
+    const map = new maplibregl.Map({
+        container: 'map',
+        minZoom: 6,
+        maxZoom: 18,
+        style: customStyleJson,
+        maxBounds: [
+            [ -10.76418, 49.528423 ],
+            [ 1.9134116, 61.331151 ]
+        ],
+        center: [ -2.968, 54.425 ],
+        zoom: 13,
+        attributionControl: false,
+        transformRequest: (url, resourceType) => {
+            if( resourceType !== 'Style' && url.startsWith('https://api.os.uk') ) {
+                url = new URL(url);
+                if(! url.searchParams.has('key') ) url.searchParams.append('key', apiKey);
+                if(! url.searchParams.has('srs') ) url.searchParams.append('srs', 3857);
+                return {
+                    url: new Request(url).url
+                }
+            }
+        }
+    });
+
+    map.dragRotate.disable(); // Disable map rotation using right click + drag.
+    map.touchZoomRotate.disableRotation(); // Disable map rotation using touch rotation gesture.
+
+    // Add navigation control (excluding compass button) to the map.
+    map.addControl(new maplibregl.NavigationControl({
+        showCompass: false
+    }));
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>OS Vector Tile API | Example Custom Style | MapLibre GL JS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/OrdnanceSurvey/os-api-branding@0.3.1/os-api-branding.css" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+  <style>
+    body, input, select, label {
+      font-family: "Hanken Grotesk", sans-serif;
+      font-optical-sizing: auto;
+      font-size: 14px;
+      font-weight: 400;
+      font-style: normal;
+    }
+    body { margin:0; padding:0; }
+    #map { position:absolute; top:0; bottom:0; width:100%; }
+    input, select{
+      border: 0px;
+      border-radius: 0px;
+      padding: 8px 8px;
+    }
+    input:focus, select:focus{
+
+      border-radius: 0px;
+
+    }
+    input[type="color" i] {
+      width: 44px;
+    height: 44px;
+    /* border-radius: 50%; */
+    /* border: 1px solid #ccc; */
+    cursor: pointer;
+    padding: 0;
+    }
+    #style-controls {
+  position: absolute;
+  z-index: 10;
+  top: 16px;
+  left: 16px;
+  padding: 0;
+  border-radius: 0px;
+  min-width: 400px;
+  max-height: 90%;
+  overflow: auto;
+  padding-right: 50px;
+  padding-bottom: 8px;
+  transition: transform 0.35s cubic-bezier(.4,0,.2,1), box-shadow 0.2s;
+
+  /* Hide scrollbars but allow scrolling */
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE and Edge */
+}
+#style-controls::-webkit-scrollbar {
+  display: none;                /* Chrome, Safari, Opera */
+}
+    #style-controls.hide-form {
+      transform: translateX(-95%);
+      box-shadow: none;
+      
+    }
+    .form-toggle-btn {
+      position: absolute;
+      top: 0px;
+      right: -0px;
+      z-index: 20;
+      background: #fff;
+      border: 1px solid #1C56F6;
+      border-radius: 0px;
+      cursor: pointer;
+      font-size: 22px;
+      color: #1C56F6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      transition: background 0.15s, color 0.15s;
+      box-shadow: 0 2px 8px rgba(28,86,246,0.08);
+    }
+    .form-toggle-btn:hover {
+      background: #eaf0fe;
+      color: #3d6ef4;
+    }
+    .form-toggle-btn .material-symbols-outlined {
+      font-size: 22px;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .style-box, .styling-options-box {
+      padding: 16px 24px;
+      margin-bottom: 16px;
+      background: #F4F1EF;
+      box-shadow: 8px 8px 0px rgba(0,0,0,0.15);
+      min-width: -webkit-fill-available;
+    }
+    .style-box {
+    background: #E4DBD6;
+    display: inline-block;
+}
+.style-url-group{
+      margin-top: 8px;
+      margin-left:16px;
+      display: inline-block;
+    }
+
+
+    .styling-options-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      cursor: default;
+      transition: box-shadow 0.2s, opacity 0.2s;
+      /* Add for easier drop target */
+      min-height: 56px;
+      margin-bottom: 0px;
+      padding: 0 36px 0 16px;
+      opacity: 1;
+    }
+    .styling-options-box.dragging {
+      opacity: 0.7;
+      box-shadow: 0 0 16px #1C56F6;
+      z-index: 100;
+    }
+    .styling-options-box.drag-over {
+      border-top: 4px solid #1C56F6;
+      border-bottom: none;
+      /* visually indicate drop above */
+    }
+    .styling-options-box.drag-over-below {
+      border-bottom: 4px solid #1C56F6;
+      border-top: none;
+      /* visually indicate drop below */
+    }
+    .styling-options-box.inactive {
+      background-color: #e4dbd6;
+    }
+    .styling-options-box.inactive .foreground-picker,
+    .styling-options-box.inactive .background-picker,
+    .styling-options-box.inactive .target-layer,
+    .styling-options-box.inactive .color-gradient-preview{
+      pointer-events: none;
+      opacity:0.25;
+    }
+
+
+
+    .styling-options-box .remove-style-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 0px;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 6px;
+      color: #b00;
+    }
+    button{
+      font-weight: 500;
+      
+      padding: 8px 16px;
+      background: #1C56F6;
+      border: 1px solid #1C56F6;
+      border-radius: 0px;
+      cursor: pointer;
+      font-size: 16px;
+      color: #fff;
+      transition: background 0.15s;
+    }
+    button:hover {
+      background: #3d6ef4;
+    }
+    #add-style-btn{
+      margin-top: 16px;
+    }
+   .drag-handle{
+    cursor: grab;
+   }
+
+   .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-variation-settings:
+        'FILL' 1,
+        'wght' 500,
+        'GRAD' 0,
+        'opsz' 24;
+      font-size: 24px;
+      color: #1C56F6;
+      user-select: none;
+      vertical-align: middle;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .drag-handle {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      margin-right: 8px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+   .maplibregl-ctrl-group {
+    background: #fff;
+    border-radius: 0px; 
+}
+    .remove-style-btn.secondary {
+      position: absolute;
+      top: 16px;
+      right: 8px;
+      background: #fff;
+      border: 1px solid #1C56F6;
+      border-radius: 0px;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 2px 2px;
+      color: #1C56F6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .remove-style-btn.secondary:hover {
+      background: #eaf0fe;
+    }
+    .remove-style-btn.secondary .material-symbols-outlined {
+      color: #1C56F6;
+      font-size: 16px;
+    }
+    .autocomplete-list {
+      position: absolute;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 0 0 4px 4px;
+      max-height: 300px;
+      width: max-content;
+      min-width: 180px;
+      overflow-y: auto;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      font-size: 14px;
+      font-family: monospace;
+      display: none;
+    }
+    .autocomplete-item {
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .autocomplete-item:hover, .autocomplete-item.active {
+      background: #eaf0fe;
+      color: #1C56F6;
+    }
+    .target-layer-autocomplete-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+    }
+    .color-gradient-preview {
+      width: 22px; height: 35px; 
+      border-radius: 4px; 
+      border-width: 1px 1px 0px 0px; 
+      border-block: white; 
+      flex-shrink: 0; 
+      margin: 0px 4px; 
+      background: linear-gradient(to right, rgb(17, 0, 102), rgb(255, 163, 163));
+    }
+
+    .maplibregl-popup{
+      max-width: fit-content !important;
+    }
+    .maplibregl-popup-content{
+      padding: 40px 10px 16px 32px;
+      box-shadow: 8px 8px 0px rgba(0,0,0,0.15) !important;
+      
+    }
+    .maplibregl-popup-close-button:hover {
+    background-color: #eaf0fe;
+}
+    /* Change from :first-child to + selector for next sibling */
+    
+    .popup-layer-id-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 220px;
+      margin-right: 12px;
+    }
+    .popup-layer-id {
+      font-family: monospace;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 2px 8px;
+      color: #000;
+      flex: 1;
+      user-select: text;
+      background: none;
+      border: none;
+      outline: none;
+    }
+    .popup-layer-id:hover {
+    text-decoration: none;
+    background-color: #eaf0fe;
+    color: #1c56f6;
+}
+
+    .popup-copy-btn {
+      font-size: 18px !important;
+      cursor: pointer;
+      color: #1c56f6;
+      user-select: none;
+      flex-shrink: 0;
+      transition: color 0.2s;
+      background: none;
+      border: none;
+      outline: none;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+
+    .popup-copy-btn:hover {
+      background: #eaf0fe !important;
+    }
+
+    .popup-copy-btn:active,
+    .popup-copy-btn.copied {
+      background-color: #1c56f6 !important;
+      color:#fff !important;
+    }
+    .maplibregl-popup-close-button{
+      color:#1C56F6;
+      margin-right: 13px;
+      margin-top: 8px;
+    }
+    .maplibregl-canvas{
+      cursor:pointer
+    }
+    .visibility-toggle-btn {
+      margin-right: 8px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      outline: none;
+      padding: 0 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 22px;
+      transition: color 0.15s;
+      user-select: none;
+    }
+    .visibility-toggle-btn.active {
+      background-color:#eaf0fe;
+    }
+    .visibility-toggle-btn:focus {
+      /*outline: 2px solid #1c56f6;*/
+    }
+    .visibility-toggle-btn:hover {
+      background-color: #eaf0fe;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="style-controls" onsubmit="return false;">
+    <button type="button" class="form-toggle-btn" id="form-toggle-btn" title="Hide controls" aria-label="Hide controls">
+      <span class="material-symbols-outlined" id="form-toggle-icon">collapse_content</span>
+    </button>
+    <div class="style-box">
+      <label for="style-select">Style:</label>
+      <select id="style-select">
+        <option value="ngd_monochrome_style">NGD Monochrome</option>
+      </select>
+      <div class="style-url-group">
+        <label for="style-url">Style URL:</label>
+        <input id="style-url" type="text" readonly onclick="this.select();" />
+      </div>
+      <a id="export-svg-link" href="#" target="_blank" style="margin-left:16px; color:#1C56F6; text-decoration:underline; font-weight:500;">SVG</a>
+    </div>
+    <!-- Add labels row for the styling options -->
+    <div style="box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.15);display: flex; align-items: center; gap: 8px; background: #F4F1EF; padding: 0 36px 0 48px; min-height: 32px; font-weight: 500; font-size: 14px;">
+      <span style="width:5px;display:inline-block;"></span>
+      <span style="margin-left: 42px;margin-right: 52px;">Dark</span>
+      <span style="margin-right:8px;">Light</span>
+      <span style="margin-left:10px;flex:1 1 220px;">Target Layer(s)</span>
+      <span style="width:32px;display:inline-block;"></span>
+    </div>
+    <div id="styling-options-list">
+      <!-- Styling option boxes will be inserted here -->
+    </div>
+    <button id="add-style-btn" type="button">Add styling layer</button>
+  </form>
+  <div id="map"></div>
+  <!-- Add a single global autocomplete-list element -->
+  <div class="autocomplete-list" id="global-autocomplete-list"></div>
+
+  <script src="https://cdn.jsdelivr.net/gh/OrdnanceSurvey/os-api-branding@0.3.1/os-api-branding.js" data-logo="os-logo-maps-white"></script>
+  <script src="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.js"></script>
+  <script src="config.js"></script>
+  <script>
+    const apiKey = config.apiKey;
+
+    // --- PATCH FETCH FOR STYLE JSON AS IN ngd_basic.html ---
+    const collectionId = 'ngd-base';
+    const { fetch: originalFetch } = window;
+    window.fetch = async (...args) => {
+      let [ resource, config ] = args;
+      let response = await originalFetch(resource, config);
+      // Only patch style JSON fetches for ngd_monochrome_style
+      if (!response.url.includes('ngd_monochrome_style'))
+        return response;
+      const json = () =>
+        response.clone().json().then((data) => {
+          if (data.sources && data.sources[collectionId]) {
+            data.sources[collectionId].tiles = [
+              `${data.sources[collectionId].url}/{z}/{y}/{x}?key=${apiKey}`
+            ];
+            delete data.sources[collectionId].url;
+          }
+          return data;
+        });
+      response.json = json;
+      return response;
+    };
+
+    function hexToRgbString(hex) {
+      hex = hex.replace('#', '');
+      if (hex.length === 3) {
+        hex = hex.split('').map(x => x + x).join('');
+      }
+      const num = parseInt(hex, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `${r},${g},${b}`;
+    }
+
+    function rgbStringToHex(rgb) {
+      if (!rgb) return "#000000";
+      const parts = rgb.split(',').map(x => parseInt(x.trim(), 10));
+      if (parts.length !== 3 || parts.some(isNaN)) return "#000000";
+      return (
+        "#" +
+        parts
+          .map(x => Math.max(0, Math.min(255, x)).toString(16).padStart(2, '0'))
+          .join('')
+      );
+    }
+
+    function getQueryParam(name, defaultValue) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(name) || defaultValue;
+    }
+
+    // Load layer IDs from layer_ids.txt
+    let LAYER_IDS = [];
+    fetch('layer_ids_ngd.txt')
+      .then(r => r.text())
+      .then(txt => {
+        LAYER_IDS = txt.split('\n').filter(Boolean);
+      });
+
+    // Reference to the global autocomplete list
+    const globalAutocompleteList = document.getElementById('global-autocomplete-list');
+
+    function createStylingBox(data = {}) {
+      const idx = Date.now() + Math.floor(Math.random()*10000);
+      const fg = data.foreground_colour || "#1c56f6";
+      const bg = data.background_colour || "#ffffff";
+      const target = data.target_layer || "";
+      const box = document.createElement('div');
+      box.className = 'styling-options-box';
+      box.dataset.idx = idx;
+
+      // Use Google Material Symbols for drag handle
+      box.innerHTML = `
+        <span class="drag-handle" title="Drag to reorder" tabindex="0" aria-label="Drag to reorder">
+          <span class="material-symbols-outlined">drag_indicator</span>
+        </span>
+        <button type="button" class="visibility-toggle-btn active" title="Toggle visibility" aria-label="Toggle visibility">
+          <span class="material-symbols-outlined visibility-icon">visibility</span>
+        </button>
+        <input type="color" id="foreground-picker-${idx}" class="foreground-picker" value="${fg}" />
+        <div class="color-gradient-preview" style=""></div>
+        <input type="color" id="background-picker-${idx}" class="background-picker" value="${bg}" />
+        <span class="target-layer-autocomplete-wrap">
+          <input type="text" id="target-layer-${idx}" class="target-layer" autocomplete="off" placeholder="e.g. CartographicText;label;name" value="${target}" />
+        </span>
+        <button type="button" class="remove-style-btn secondary" title="Remove this styling option">
+          <span class="material-symbols-outlined" style="color:#1C56F6;">close</span>
+        </button>
+      `;
+      box.querySelector('.remove-style-btn').onclick = function() {
+        box.remove();
+        updateMapStyleAndUrl();
+      };
+
+      // --- Throttled color picker change handler ---
+      function throttle(fn, delay) {
+        let lastCall = 0;
+        let timeout = null;
+        let lastArgs;
+        return function(...args) {
+          lastArgs = args;
+          const now = Date.now();
+          const remaining = delay - (now - lastCall);
+          if (remaining <= 0) {
+            lastCall = now;
+            fn.apply(this, lastArgs);
+          } else {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+              lastCall = Date.now();
+              fn.apply(this, lastArgs);
+            }, remaining);
+          }
+        };
+      }
+      const throttledUpdateMapStyleAndUrl = throttle(updateMapStyleAndUrl, 1000);
+
+      // Use 'input' event for live updates while dragging in color picker
+      box.querySelector('.foreground-picker').addEventListener('input', throttledUpdateMapStyleAndUrl);
+      box.querySelector('.background-picker').addEventListener('input', throttledUpdateMapStyleAndUrl);
+      box.querySelector('.target-layer').addEventListener('input', updateMapStyleAndUrl);
+
+      // Prevent drag when interacting with inputs
+      const inputs = box.querySelectorAll('input,button');
+      inputs.forEach(input => {
+        input.addEventListener('mousedown', e => {
+          e.stopPropagation();
+        });
+        input.addEventListener('dragstart', e => {
+          e.stopPropagation();
+          e.preventDefault();
+        });
+      });
+
+      // --- Drag and drop handlers only on drag handle ---
+      const dragHandle = box.querySelector('.drag-handle');
+      dragHandle.setAttribute('draggable', 'true');
+      dragHandle.addEventListener('dragstart', function(e) {
+        box.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', idx);
+      });
+      dragHandle.addEventListener('dragend', function() {
+        box.classList.remove('dragging');
+        document.querySelectorAll('.styling-options-box.drag-over, .styling-options-box.drag-over-below')
+          .forEach(el => { el.classList.remove('drag-over'); el.classList.remove('drag-over-below'); });
+      });
+
+      // Improved drop logic for easier reordering
+      box.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        // Determine if cursor is in top or bottom half
+        const rect = box.getBoundingClientRect();
+        const offset = e.clientY - rect.top;
+        if (offset < rect.height / 2) {
+          box.classList.add('drag-over');
+          box.classList.remove('drag-over-below');
+        } else {
+          box.classList.add('drag-over-below');
+          box.classList.remove('drag-over');
+        }
+      });
+      box.addEventListener('dragleave', function() {
+        box.classList.remove('drag-over');
+        box.classList.remove('drag-over-below');
+      });
+      box.addEventListener('drop', function(e) {
+        e.preventDefault();
+        const list = document.getElementById('styling-options-list');
+        const draggedIdx = e.dataTransfer.getData('text/plain');
+        const draggedBox = Array.from(list.children).find(child => child.dataset.idx === draggedIdx);
+        if (!draggedBox || draggedBox === box) {
+          box.classList.remove('drag-over');
+          box.classList.remove('drag-over-below');
+          return;
+        }
+        // Insert above or below depending on drop position
+        const rect = box.getBoundingClientRect();
+        const offset = e.clientY - rect.top;
+        if (offset < rect.height / 2) {
+          list.insertBefore(draggedBox, box);
+        } else {
+          if (box.nextSibling) {
+            list.insertBefore(draggedBox, box.nextSibling);
+          } else {
+            list.appendChild(draggedBox);
+          }
+        }
+        box.classList.remove('drag-over');
+        box.classList.remove('drag-over-below');
+        updateMapStyleAndUrl();
+      });
+
+      // --- Autocomplete for target layer ---
+      const targetInput = box.querySelector('.target-layer');
+      let currentFocus = -1;
+
+      // Helper to close autocomplete
+      function closeAutocomplete() {
+        globalAutocompleteList.style.display = 'none';
+        globalAutocompleteList.innerHTML = '';
+        currentFocus = -1;
+      }
+
+      targetInput.addEventListener('input', function() {
+        const val = this.value;
+        const terms = val.split(';').map(s => s.trim());
+        const lastTerm = terms[terms.length - 1].toLowerCase();
+        globalAutocompleteList.innerHTML = '';
+        if (!lastTerm) {
+          closeAutocomplete();
+          return;
+        }
+        const matches = LAYER_IDS.filter(id => id.toLowerCase().includes(lastTerm)).slice(0, 20);
+        if (matches.length === 0) {
+          closeAutocomplete();
+          return;
+        }
+        matches.forEach((id, i) => {
+          const item = document.createElement('div');
+          item.className = 'autocomplete-item';
+          item.textContent = id;
+          item.addEventListener('mousedown', function(e) {
+            e.preventDefault();
+            // Replace last term with selected id
+            terms[terms.length - 1] = id;
+            targetInput.value = terms.join('; ');
+            closeAutocomplete();
+            updateMapStyleAndUrl();
+          });
+          globalAutocompleteList.appendChild(item);
+        });
+        // Position the global autocomplete list under the input
+        const rect = targetInput.getBoundingClientRect();
+        globalAutocompleteList.style.left = `${rect.left + window.scrollX}px`;
+        globalAutocompleteList.style.top = `${rect.bottom + window.scrollY}px`;
+        globalAutocompleteList.style.minWidth = `${rect.width}px`;
+        globalAutocompleteList.style.display = 'block';
+        currentFocus = -1;
+      });
+
+      targetInput.addEventListener('keydown', function(e) {
+        const items = globalAutocompleteList.querySelectorAll('.autocomplete-item');
+        if (!items.length || globalAutocompleteList.style.display === 'none') return;
+        if (e.key === 'ArrowDown') {
+          currentFocus++;
+          if (currentFocus >= items.length) currentFocus = 0;
+          setActive(items, currentFocus);
+          e.preventDefault();
+        } else if (e.key === 'ArrowUp') {
+          currentFocus--;
+          if (currentFocus < 0) currentFocus = items.length - 1;
+          setActive(items, currentFocus);
+          e.preventDefault();
+        } else if (e.key === 'Enter' || e.key === 'Tab') {
+          if (currentFocus > -1) {
+            items[currentFocus].dispatchEvent(new Event('mousedown'));
+            e.preventDefault();
+          }
+        } else if (e.key === 'Escape') {
+          closeAutocomplete();
+        }
+      });
+
+      function setActive(items, idx) {
+        items.forEach((item, i) => {
+          item.classList.toggle('active', i === idx);
+        });
+      }
+
+      // Hide autocomplete if clicking outside
+      document.addEventListener('mousedown', function(e) {
+        if (e.target !== targetInput && !globalAutocompleteList.contains(e.target)) {
+          closeAutocomplete();
+        }
+      });
+
+      // Hide autocomplete on resize only (not on scroll)
+      window.addEventListener('resize', closeAutocomplete);
+
+      // Hide autocomplete when input loses focus (with small delay to allow click)
+      targetInput.addEventListener('blur', function() {
+        setTimeout(closeAutocomplete, 150);
+      });
+
+      // Gradient preview logic
+      const fgPicker = box.querySelector('.foreground-picker');
+      const bgPicker = box.querySelector('.background-picker');
+      const gradDiv = box.querySelector('.color-gradient-preview');
+      function updateGradient() {
+        gradDiv.style.background = `linear-gradient(to right, ${fgPicker.value}, ${bgPicker.value})`;
+      }
+      fgPicker.addEventListener('input', updateGradient);
+      bgPicker.addEventListener('input', updateGradient);
+      // Initial draw
+      updateGradient();
+
+      // --- Visibility toggle logic ---
+      const visibilityBtn = box.querySelector('.visibility-toggle-btn');
+      const visibilityIcon = visibilityBtn.querySelector('.visibility-icon');
+      visibilityBtn.addEventListener('click', function() {
+        const isActive = box.classList.toggle('inactive');
+        if (box.classList.contains('inactive')) {
+          visibilityBtn.classList.remove('active');
+          visibilityIcon.textContent = 'visibility_off';
+        } else {
+          visibilityBtn.classList.add('active');
+          visibilityIcon.textContent = 'visibility';
+        }
+        updateMapStyleAndUrl();
+      });
+
+      return box;
+    }
+
+    function getStylingOptions(onlyActive = false) {
+      const boxes = document.querySelectorAll('.styling-options-box');
+      const arr = [];
+      boxes.forEach(box => {
+        if (onlyActive && box.classList.contains('inactive')) return;
+        const fg = box.querySelector('.foreground-picker').value;
+        const bg = box.querySelector('.background-picker').value;
+        const target = box.querySelector('.target-layer').value;
+        arr.push({
+          foreground_colour: hexToRgbString(fg),
+          background_colour: hexToRgbString(bg),
+          target_layer: target
+        });
+      });
+      return arr;
+    }
+
+    function getStyleUrl() {
+      const styleType = document.getElementById('style-select').value;
+      const stylingOptions = getStylingOptions(true); // Only active
+      let url = `/${styleType}`;
+      if (stylingOptions.length === 1) {
+        // Backward compatible single styling
+        const opt = stylingOptions[0];
+        url += `?foreground_colour=${opt.foreground_colour}&background_colour=${opt.background_colour}&target_layer=${encodeURIComponent(opt.target_layer)}`;
+      } else if (stylingOptions.length > 1) {
+        url += `?restyle=${encodeURIComponent(JSON.stringify(stylingOptions))}`;
+      }
+      return url;
+    }
+
+    function getStyleUrlWithOrigin() {
+      const url = new URL(getStyleUrl(), window.location.origin);
+      return url.href;
+    }
+
+    function updateUrlQuery(extraParams = {}) {
+      const styleType = document.getElementById('style-select').value;
+      const stylingOptions = getStylingOptions(true); // Only active
+      let params;
+      if (stylingOptions.length === 1) {
+        const opt = stylingOptions[0];
+        params = new URLSearchParams({
+          style: styleType,
+          foreground_colour: opt.foreground_colour,
+          background_colour: opt.background_colour,
+          target_layer: opt.target_layer,
+          ...extraParams
+        });
+      } else {
+        params = new URLSearchParams({
+          style: styleType,
+          restyle: JSON.stringify(stylingOptions),
+          ...extraParams
+        });
+      }
+      const newUrl = `${window.location.pathname}?${params.toString()}`;
+      window.history.replaceState({}, '', newUrl);
+    }
+
+    let map;
+    let navControl;
+
+    function getMapViewFromUrl() {
+      const lon = parseFloat(getQueryParam('lon', ''));
+      const lat = parseFloat(getQueryParam('lat', ''));
+      const zoom = parseFloat(getQueryParam('zoom', ''));
+      return {
+        lon: isNaN(lon) ? null : lon,
+        lat: isNaN(lat) ? null : lat,
+        zoom: isNaN(zoom) ? null : zoom
+      };
+    }
+
+    function createMap(styleUrl) {
+      if (map) {
+        map.remove();
+        map = null;
+      }
+      const view = getMapViewFromUrl();
+      const center = (view.lon !== null && view.lat !== null) ? [view.lon, view.lat] : [ -2.968, 54.425 ];
+      const zoom = (view.zoom !== null) ? view.zoom : 13;
+
+      map = new maplibregl.Map({
+        container: 'map',
+        minZoom: 6,
+        maxZoom: 18,
+        style: styleUrl,
+        maxBounds: [
+          [ -10.76418, 49.528423 ],
+          [ 1.9134116, 61.331151 ]
+        ],
+        center: center,
+        zoom: zoom,
+        attributionControl: false
+      });
+      map.dragRotate.disable();
+      map.touchZoomRotate.disableRotation();
+      navControl = new maplibregl.NavigationControl({ showCompass: false });
+      map.addControl(navControl);
+      map.on('style.load', function() {
+        if (!map._controls.includes(navControl)) {
+          map.addControl(navControl);
+        }
+      });
+
+      map.on('moveend', function () {
+        const center = map.getCenter();
+        const zoom = map.getZoom();
+        updateUrlQuery({
+          lon: center.lng.toFixed(5),
+          lat: center.lat.toFixed(5),
+          zoom: zoom.toFixed(2)
+        });
+      });
+    }
+
+    function updateExportSvgLink() {
+      const styleUrl = getStyleUrlWithOrigin();
+      const exportLink = document.getElementById('export-svg-link');
+      exportLink.href = `https://vectormaptile-to-svg-687gt.vercel.app/?style=${encodeURIComponent(styleUrl)}`;
+    }
+
+    function updateMapStyleAndUrl() {
+      const styleUrl = getStyleUrl();
+      createMap(styleUrl);
+      document.getElementById('style-url').value = getStyleUrlWithOrigin();
+      updateExportSvgLink();
+      if (map) {
+        const center = map.getCenter();
+        const zoom = map.getZoom();
+        updateUrlQuery({
+          lon: center.lng.toFixed(5),
+          lat: center.lat.toFixed(5),
+          zoom: zoom.toFixed(2)
+        });
+      } else {
+        updateUrlQuery();
+      }
+    }
+
+    function updateStyleUrlText() {
+      document.getElementById('style-url').value = getStyleUrlWithOrigin();
+      updateExportSvgLink();
+      if (map) {
+        const center = map.getCenter();
+        const zoom = map.getZoom();
+        updateUrlQuery({
+          lon: center.lng.toFixed(5),
+          lat: center.lat.toFixed(5),
+          zoom: zoom.toFixed(2)
+        });
+      } else {
+        updateUrlQuery();
+      }
+    }
+
+    document.getElementById('add-style-btn').addEventListener('click', function() {
+      const box = createStylingBox();
+      document.getElementById('styling-options-list').appendChild(box);
+      updateMapStyleAndUrl();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const styleType = getQueryParam('style', 'ngd_monochrome_style');
+      let restyle = getQueryParam('restyle', null);
+      let stylingOptions = [];
+      if (restyle) {
+        try {
+          stylingOptions = JSON.parse(restyle);
+        } catch {}
+      }
+      if (!stylingOptions.length) {
+        const fg = getQueryParam('foreground_colour', '28,86,246').split(',');
+        const bg = getQueryParam('background_colour', '255,255,255').split(',');
+        const targetLayer = getQueryParam('target_layer', '');
+        stylingOptions = [{
+          foreground_colour: `#${(+fg[0]).toString(16).padStart(2,'0')}${(+fg[1]).toString(16).padStart(2,'0')}${(+fg[2]).toString(16).padStart(2,'0')}`,
+          background_colour: `#${(+bg[0]).toString(16).padStart(2,'0')}${(+bg[1]).toString(16).padStart(2,'0')}${(+bg[2]).toString(16).padStart(2,'0')}`,
+          target_layer: targetLayer
+        }];
+      } else {
+        // Convert rgb strings to hex for color pickers
+        stylingOptions = stylingOptions.map(opt => ({
+          foreground_colour: rgbStringToHex(opt.foreground_colour),
+          background_colour: rgbStringToHex(opt.background_colour),
+          target_layer: opt.target_layer || ""
+        }));
+      }
+      document.getElementById('style-select').value = styleType;
+      const list = document.getElementById('styling-options-list');
+      list.innerHTML = '';
+      stylingOptions.forEach(opt => {
+        list.appendChild(createStylingBox(opt));
+      });
+      updateMapStyleAndUrl();
+      updateExportSvgLink();
+    });
+
+    document.getElementById('style-select').addEventListener('change', updateMapStyleAndUrl);
+
+    if (typeof maplibregl !== "undefined") {
+      // Patch createMap to add click handler after map is created
+      const origCreateMap = createMap;
+      createMap = function(styleUrl) {
+        origCreateMap(styleUrl);
+        if (!map) return;
+        map.on('click', function(e) {
+          // Query all features at the clicked point
+          const features = map.queryRenderedFeatures(e.point);
+          if (!features.length) return;
+          // Get unique style layer ids
+          const layerIds = [...new Set(features.map(f => f.layer && f.layer.id).filter(Boolean))];
+          // Build popup HTML (no inline style, use CSS classes)
+          const html = `<div>
+            ${layerIds.map(id => `
+              <div class="popup-layer-id-row">
+                <div class="popup-layer-id" data-layer-id="${id}">${id}</div>
+                <span class="popup-copy-btn material-symbols-outlined"
+                      title="Copy layer name"
+                      data-layer-id="${id}">content_copy</span>
+              </div>
+            `).join('')}
+          </div>`;
+          // Show popup
+          const popup = new maplibregl.Popup()
+            .setLngLat(e.lngLat)
+            .setHTML(html)
+            .addTo(map);
+
+          // Add click handler for each layer id in the popup
+          setTimeout(() => {
+            document.querySelectorAll('.popup-layer-id').forEach(el => {
+              el.addEventListener('click', function(ev) {
+                // Prevent click if copy icon was clicked
+                if (ev.target.classList.contains('popup-copy-btn')) return;
+                const layerId = this.getAttribute('data-layer-id');
+                // Generate a random dark color for foreground and a light color of same hue for background
+                function randomDarkAndLightPair() {
+                  // Random hue
+                  const h = Math.floor(Math.random() * 360);
+                  // Dark foreground
+                  const s_fg = Math.floor(60 + Math.random() * 40);
+                  const l_fg = Math.floor(10 + Math.random() * 20);
+                  // Light background, same hue, lower sat, high lightness
+                  const s_bg = Math.floor(30 + Math.random() * 30);
+                  const l_bg = Math.floor(85 + Math.random() * 10);
+                  return {
+                    fg: `#${hslToHex(h, s_fg, l_fg)}`,
+                    bg: `#${hslToHex(h, s_bg, l_bg)}`
+                  };
+                }
+                function hslToHex(h, s, l) {
+                  s /= 100; l /= 100;
+                  let c = (1 - Math.abs(2 * l - 1)) * s,
+                      x = c * (1 - Math.abs((h / 60) % 2 - 1)),
+                      m = l - c/2, r=0, g=0, b=0;
+                  if (0 <= h && h < 60) { r = c; g = x; b = 0; }
+                  else if (60 <= h && h < 120) { r = x; g = c; b = 0; }
+                  else if (120 <= h && h < 180) { r = 0; g = c; b = x; }
+                  else if (180 <= h && h < 240) { r = 0; g = x; b = c; }
+                  else if (240 <= h && h < 300) { r = x; g = 0; b = c; }
+                  else if (300 <= h && h < 360) { r = c; g = 0; b = x; }
+                  r = Math.round((r + m) * 255);
+                  g = Math.round((g + m) * 255);
+                  b = Math.round((b + m) * 255);
+                  return [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+                }
+                const { fg, bg } = randomDarkAndLightPair();
+                // Create new styling box
+                const box = createStylingBox({
+                  foreground_colour: fg,
+                  background_colour: bg,
+                  target_layer: layerId
+                });
+                document.getElementById('styling-options-list').appendChild(box);
+                updateMapStyleAndUrl();
+                // Scroll new box into view
+                box.scrollIntoView({behavior: "smooth", block: "center"});
+                // Close popup
+                popup.remove();
+              });
+            });
+            // Copy to clipboard handler
+            document.querySelectorAll('.popup-copy-btn').forEach(btn => {
+              btn.addEventListener('click', function(ev) {
+                ev.stopPropagation();
+                const layerId = this.getAttribute('data-layer-id');
+                if (navigator.clipboard) {
+                  navigator.clipboard.writeText(layerId);
+                } else {
+                  // fallback for older browsers
+                  const temp = document.createElement('input');
+                  temp.value = layerId;
+                  document.body.appendChild(temp);
+                  temp.select();
+                  document.execCommand('copy');
+                  document.body.removeChild(temp);
+                }
+                // Visual feedback
+                this.classList.add('copied');
+                setTimeout(() => { this.classList.remove('copied'); }, 600);
+              });
+            });
+          }, 0);
+        });
+      };
+    }
+
+    // Form show/hide logic
+    const styleControls = document.getElementById('style-controls');
+    const formToggleBtn = document.getElementById('form-toggle-btn');
+    const formToggleIcon = document.getElementById('form-toggle-icon');
+    let formHidden = false;
+    formToggleBtn.addEventListener('click', function() {
+      formHidden = !formHidden;
+      if (formHidden) {
+        styleControls.classList.add('hide-form');
+        formToggleIcon.textContent = 'expand_content';
+        formToggleBtn.title = "Show controls";
+        formToggleBtn.setAttribute('aria-label', "Show controls");
+      } else {
+        styleControls.classList.remove('hide-form');
+        formToggleIcon.textContent = 'collapse_content';
+        formToggleBtn.title = "Hide controls";
+        formToggleBtn.setAttribute('aria-label', "Hide controls");
+      }
+    });
+  </script>
+
+</body>
+</html>
+

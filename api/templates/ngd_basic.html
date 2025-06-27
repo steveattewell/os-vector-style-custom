@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <title>OS NGD API – Tiles | Basic Map (EPSG:3857) | MapLibre GL JS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/OrdnanceSurvey/os-api-branding@0.3.1/os-api-branding.css" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.css" />
+    <style>
+        body { margin:0; padding:0; }
+        #map { position:absolute; top:0; bottom:0; width:100%; }
+    </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script src="https://cdn.jsdelivr.net/gh/OrdnanceSurvey/os-api-branding@0.3.1/os-api-branding.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.js"></script>
+<script src="config.js"></script>
+<script>
+
+    const apiKey = config.apiKey;
+
+    const collectionId = 'ngd-base'; // 'ngd-base|asu-bdy|wtr-ctch|trn-ntwk-railway'
+
+    // Modify the JSON style request incorporate a `tiles` property which lists an array of tile endpoints.
+    // The '&key=' HTTP query parameter is also appended to each tile endpoint to authenticate the request.
+    // NOTE: The {z}, {x} and {y} template values are replaced with the corresponding integers at runtime.
+    const { fetch: originalFetch } = window;
+    window.fetch = async (...args) => {
+        let [ resource, config ] = args;
+
+        let response = await originalFetch(resource, config);
+        if (!response.url.includes('ngd_monochrome_style'))
+            return response;
+
+        // Response interceptor.
+        const json = () =>
+            response.clone().json().then((data) => {
+                data.sources[ collectionId ].tiles = [ `${data.sources[ collectionId ].url}/{z}/{y}/{x}?key=${apiKey}` ];
+                delete data.sources[ collectionId ].url;
+                return data;
+            });
+
+        response.json = json;
+        return response;
+    };
+
+    // Initialize the map object.
+    const map = new maplibregl.Map({
+        container: 'map',
+        minZoom: 6,
+        maxZoom: 19,
+        maxBounds: [ [ -8.74, 49.84 ], [ 1.96, 60.9 ] ],
+        style: `/ngd_monochrome_style`,
+        center: [ -3.541809, 50.727589 ],
+        zoom: 17,
+        attributionControl: false
+    });
+
+    map.dragRotate.disable(); // Disable map rotation using right click + drag.
+    map.touchZoomRotate.disableRotation(); // Disable map rotation using touch rotation gesture.
+
+    // Add navigation control (excluding compass button) to the map.
+    map.addControl(new maplibregl.NavigationControl({
+        showCompass: false
+    }));
+
+</script>
+
+</body>
+</html>

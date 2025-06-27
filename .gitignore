@@ -1,0 +1,20 @@
+.vercel
+
+# Environment configuration
+.env
+config.js
+
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# System files
+.DS_Store
+Thumbs.db
