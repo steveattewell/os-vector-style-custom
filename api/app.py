@@ -1,13 +1,17 @@
-from flask import Flask, request, Response, render_template, redirect
+from flask import Flask, request, Response, render_template, redirect, jsonify
 from flask_cors import CORS
 import re
 import colorsys
 import json
+import os
 from api.style_template_outline import style_template_outline
 from api.style_template_shaded import style_template_shaded
 from api.style_template_dark import style_template_dark
+from api.style_template_open_zoomstack_outdoor import style_template_open_zoomstack_outdoor
+
 from api.style_template_ngd_monochrome import style_template_ngd_monochrome
 from api.style_template_ngd_base import style_template_ngd_base
+
 from urllib.parse import unquote
 
 app = Flask(__name__)
@@ -142,6 +146,27 @@ def hex_to_rgb(hex_color):
 def rgb_to_hex(rgb):
     return '#{:02X}{:02X}{:02X}'.format(*rgb)
 
+
+def hsl_to_rgb_tuple(h, s, l):
+    # h: 0-360, s/l: 0-100
+    h = float(h) / 360.0
+    s = float(s) / 100.0
+    l = float(l) / 100.0
+    r, g, b = colorsys.hls_to_rgb(h, l, s)
+    return (int(round(r * 255)), int(round(g * 255)), int(round(b * 255)))
+
+def rgb_to_hsl_tuple(r, g, b):
+    r, g, b = [x / 255.0 for x in (r, g, b)]
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    # colorsys uses HLS, but CSS uses HSL (swap l/s)
+    return (int(round(h * 360)), int(round(s * 100)), int(round(l * 100)))
+
+def hsl_to_gray(h, s, l):
+    rgb = hsl_to_rgb_tuple(h, s, l)
+    gray = rgb_to_gray(rgb)
+    h_g, s_g, l_g = rgb_to_hsl_tuple(*gray)
+    return (h_g, s_g, l_g)
+
 def rgb_to_gray(rgb):
     # Use perceived luminance for grayscale (ITU-R BT.709)
     luminance = int(round(0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]))
@@ -161,6 +186,7 @@ def replace_colors_with_gray(obj):
             gray = rgb_to_gray(rgb)
             return rgb_to_hex(gray)
         s = re.sub(r'#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})', hex_repl, obj)
+
         # Replace rgb() and rgba()
         def rgb_repl(m):
             r, g, b = map(int, m.group(2, 3, 4))
@@ -175,11 +201,29 @@ def replace_colors_with_gray(obj):
             rgb_repl,
             s
         )
+
+        # Replace hsl() and hsla() with rgb()/rgba() grayscale
+        def hsl_repl(m):
+            h = m.group(2)
+            s_ = m.group(3).replace('%', '')
+            l_ = m.group(4).replace('%', '')
+            a = m.group(5)
+            rgb = hsl_to_rgb_tuple(h, s_, l_)
+            gray = rgb_to_gray(rgb)
+            if m.group(1) == 'a' and a is not None:
+                return f'rgba({gray[0]},{gray[1]},{gray[2]},{a})'
+            else:
+                return f'rgb({gray[0]},{gray[1]},{gray[2]})'
+        s = re.sub(
+            r'hsl(a)?\(\s*(\d+)\s*,\s*(\d+)%\s*,\s*(\d+)%\s*(?:,\s*([0-9.]+)\s*)?\)',
+            hsl_repl,
+            s
+        )
         return s
     else:
         return obj
 
-def restyle_ngd_template_to_monochrome(style_template, bg_colour, fg_colour, target_layer=None):
+def restyle_ngd_template_to_monochrome(style_template):
     try:
         style_json = json.loads(style_template)
     except Exception:
@@ -216,6 +260,23 @@ def outline_style():
         target_layer = request.args.get('target_layer', None)
         result = restyle_template(style_template_outline, bg_colour, fg_colour, target_layer)
     return Response(result, mimetype='text/plain')
+
+@app.route('/open_zoomstack_outdoor_style')
+def open_zoomstack_outdoor_style():
+    restyle_param = request.args.get('restyle', None)
+    if restyle_param:
+        try:
+            restyle_ops = json.loads(unquote(restyle_param))
+            result = apply_restyles(style_template_open_zoomstack_outdoor, restyle_ops)
+        except Exception:
+            return Response("Invalid restyle parameter", status=400)
+    else:
+        bg_colour = request.args.get('background_colour', '255,255,255')
+        fg_colour = request.args.get('foreground_colour', '0,0,0')
+        target_layer = request.args.get('target_layer', None)
+        result = restyle_template(style_template_open_zoomstack_outdoor, bg_colour, fg_colour, target_layer)
+    return Response(result, mimetype='text/plain')
+
 
 @app.route('/shaded_style')
 def shaded_style():
@@ -298,3 +359,27 @@ def layer_ids_ngd():
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5002)
+
+# New route: /make_monochrome?style=filename.json
+@app.route('/make_monochrome')
+def make_monochrome():
+    style_filename = request.args.get('style')
+    if not style_filename:
+        return jsonify({'error': 'Missing style parameter'}), 400
+    # Only allow .json files in root folder
+    if not style_filename.endswith('.json') or '/' in style_filename or '\\' in style_filename:
+        return jsonify({'error': 'Invalid filename'}), 400
+    style_path = os.path.join(app.root_path, '..', style_filename)
+    if not os.path.isfile(style_path):
+        return jsonify({'error': f'File {style_filename} not found'}), 404
+    try:
+        with open(style_path, 'r', encoding='utf-8') as f:
+            style_data = f.read()
+        mono_data = restyle_ngd_template_to_monochrome(style_data)
+        mono_filename = f"mono_{style_filename}"
+        mono_path = os.path.join(app.root_path, '..', mono_filename)
+        with open(mono_path, 'w', encoding='utf-8') as f:
+            f.write(mono_data)
+        return jsonify({'success': True, 'output': mono_filename}), 200
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500

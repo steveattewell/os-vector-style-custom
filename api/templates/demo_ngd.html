@@ -422,7 +422,7 @@
 
   <script src="https://cdn.jsdelivr.net/gh/OrdnanceSurvey/os-api-branding@0.3.1/os-api-branding.js" data-logo="os-logo-maps-white"></script>
   <script src="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.js"></script>
-  <script src="config.js"></script>
+<script src="{{ url_for('static', filename='config.js') }}"></script>
   <script>
     const apiKey = config.apiKey;
 
