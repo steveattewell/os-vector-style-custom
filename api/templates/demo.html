@@ -456,13 +456,23 @@
       return urlParams.get(name) || defaultValue;
     }
 
-    // Load layer IDs from layer_ids.txt
+    // Dynamically load layer IDs based on style
     let LAYER_IDS = [];
-    fetch('layer_ids.txt')
-      .then(r => r.text())
-      .then(txt => {
-        LAYER_IDS = txt.split('\n').filter(Boolean);
-      });
+    function loadLayerIds(style) {
+      let file = 'layer_ids.txt';
+      if (style === 'open_zoomstack_outdoor_style') file = 'layer_ids_ozs.txt';
+      fetch(file)
+        .then(r => r.text())
+        .then(txt => {
+          LAYER_IDS = txt.split('\n').filter(Boolean);
+        });
+    }
+    // Initial load
+    window.addEventListener('DOMContentLoaded', () => {
+      const styleType = getQueryParam('style', 'outline_style');
+      loadLayerIds(styleType);
+      // ...existing code...
+    });
 
     // Reference to the global autocomplete list
     const globalAutocompleteList = document.getElementById('global-autocomplete-list');
@@ -919,7 +929,10 @@
       updateMapStyleAndUrl();
     });
 
-    document.getElementById('style-select').addEventListener('change', updateMapStyleAndUrl);
+    document.getElementById('style-select').addEventListener('change', function(e) {
+      loadLayerIds(this.value);
+      updateMapStyleAndUrl();
+    });
 
     if (typeof maplibregl !== "undefined") {
       // Patch createMap to add click handler after map is created

@@ -1,0 +1,82 @@
+background
+sea shadow
+sea
+national-parks
+urban-areas
+sites
+greenspace
+greenspace outlines
+woodland
+contours
+surfacewater shadow
+surfacewater
+foreshore
+waterlines
+buildings 2D
+roads 0 Restricted Road
+roads 0 Local Road
+roads 0 Guided Busway Casing
+roads 0 Guided Busway Centreline
+roads 0 Motorway
+roads 0 Minor Road
+roads 0 B Road
+roads 0 A Road
+roads 0 Primary Road
+roads 1 Local Road Casing
+roads 1 Minor Road Casing
+roads 1 B Road Casing
+roads 1 A Road Casing
+roads 1 Primary Road Casing
+roads 1 Motorway Casing
+roads 1 Restricted Road
+roads 1 Local Road
+roads 1 Guided Busway Casing
+roads 1 Guided Busway Centreline
+roads 1 Motorway
+roads 1 Minor Road
+roads 1 B Road
+roads 1 A Road
+roads 1 Primary Road
+roads 2 Local Road Casing
+roads 2 Minor Road Casing
+roads 2 B Road Casing
+roads 2 A Road Casing
+roads 2 Primary Road Casing
+roads 2 Motorway Casing
+roads 2 Restricted Road
+roads 2 Local Road
+roads 2 Guided Busway Casing
+roads 2 Guided Busway Centreline
+roads 2 Motorway
+roads 2 Minor Road
+roads 2 B Road
+roads 2 A Road
+roads 2 Primary Road
+road Tunnels
+rail
+rail tunnel
+buildings 3D
+boundaries
+etl
+road numbers
+road names
+primary road numbers
+motorway numbers
+contour labels
+motorway junction numbers
+greenspace names
+sites names
+landform names
+landcover names
+water names
+woodland names
+small settlement names
+suburban area names
+railwaystations
+airports
+village and hamlet names
+town names
+city names
+national park names
+capital city names
+country names

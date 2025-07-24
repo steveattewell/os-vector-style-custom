@@ -356,6 +356,10 @@ def layer_ids():
 @app.route('/layer_ids_ngd.txt')
 def layer_ids_ngd():
     return render_template('layer_ids_ngd.txt')
+@app.route('/layer_ids_ozs.txt')
+def layer_ids_ozs():
+    return render_template('layer_ids_ozs.txt')
+
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5002)
