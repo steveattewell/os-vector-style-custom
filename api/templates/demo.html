@@ -459,8 +459,8 @@
     // Dynamically load layer IDs based on style
     let LAYER_IDS = [];
     function loadLayerIds(style) {
-      let file = 'layer_ids.txt';
-      if (style === 'open_zoomstack_outdoor_style') file = 'layer_ids_ozs.txt';
+      let file = '/static/layer_ids.txt';
+      if (style === 'open_zoomstack_outdoor_style') file = '/static/layer_ids_ozs.txt';
       fetch(file)
         .then(r => r.text())
         .then(txt => {

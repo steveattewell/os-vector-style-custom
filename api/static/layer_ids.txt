@@ -1,0 +1,390 @@
+background
+Background
+European_land/2
+European_land/1
+OS/GB_land/3
+OS/GB_land/2
+OS/GB_land/1
+OS/GB_land
+OS/National_parks/2
+OS/National_parks/1
+OS/Urban_areas/National/2
+OS/Urban_areas/National/1
+OS/Urban_areas/Regional/1
+OS/Functional_sites/Air Transport/1
+OS/Functional_sites/Education/1
+OS/Functional_sites/Medical Care/1
+OS/Functional_sites/Road Transport/1
+OS/Functional_sites/Water Transport/1
+OS/Greenspace:2/1
+OS/Greenspace:2/0
+OS/TopographicArea_1/Unclassified
+OS/TopographicArea_1/Landform Manmade
+OS/TopographicArea_1/Tidal Water
+OS/TopographicArea_1/Landform Natural
+OS/TopographicArea_1/Glasshouse
+OS/TopographicArea_1/Rail Natural
+OS/TopographicArea_1/Structure
+OS/TopographicArea_1/Rail Manmade
+OS/TopographicArea_1/Path
+OS/TopographicArea_1/Inland Water
+OS/TopographicArea_1/Roadside Manmade
+OS/TopographicArea_1/Roadside Natural
+OS/TopographicArea_1/Road Or Track
+OS/TopographicArea_1/Natural
+OS/TopographicArea_1/Manmade
+OS/TopographicArea_1/Foreshore
+OS/TopographicArea_1/Reeds/4
+OS/TopographicArea_1/Reeds/3
+OS/TopographicArea_1/Reeds/2
+OS/TopographicArea_1/Reeds/1
+OS/TopographicArea_1/Reeds/0
+OS/TopographicArea_1/Marsh/4
+OS/TopographicArea_1/Shingle
+OS/TopographicArea_1/Marsh/0
+OS/TopographicArea_1/Mud
+OS/TopographicArea_1/Sand
+OS/TopographicArea_1/Saltmarsh/4
+OS/TopographicArea_1/Heath/4
+OS/TopographicArea_1/Saltmarsh/0
+OS/TopographicArea_1/Heath/0
+OS/TopographicArea_1/Rough Grassland/4
+OS/TopographicArea_1/Rough Grassland/0
+OS/TopographicArea_1/Scree/4
+OS/TopographicArea_1/Scree/0
+OS/TopographicArea_1/Rock/4
+OS/TopographicArea_1/Rock/0
+OS/TopographicArea_1/Boulders/4
+OS/TopographicArea_1/Boulders/0
+OS/TopographicArea_1/Scrub/4
+OS/TopographicArea_1/Scrub/3
+OS/TopographicArea_1/Scrub/2
+OS/TopographicArea_1/Scrub/1
+OS/TopographicArea_1/Scrub/0
+OS/TopographicArea_1/Coppice Or Osiers/4
+OS/TopographicArea_1/Coppice Or Osiers/0
+OS/TopographicArea_1/Orchard/2
+OS/TopographicArea_1/Agricultural Land
+OS/TopographicArea_1/Orchard/0
+OS/TopographicArea_1/Coniferous Tree/4
+OS/TopographicArea_1/Coniferous Tree/0
+OS/TopographicArea_1/Nonconiferous Tree/4
+OS/TopographicArea_1/Nonconiferous Tree/0
+OS/TopographicArea_1/Mixed Woodland/4
+OS/TopographicArea_1/Footbridge
+OS/TopographicArea_1/Mixed Woodland/0
+OS/TopographicArea_1/Canal
+OS/TopographicArea_1/Step
+OS/TopographicArea_1/Track
+OS/TopographicArea_1/Pylon
+OS/TopographicArea_1/Traffic Calming
+OS/TopographicArea_1/Level Crossing
+OS/TopographicArea_1/Bridge
+OS/TopographicArea_1/Rail Bridge
+OS/TopographicArea_1/Road Bridge
+OS/TopographicArea_1/Archway
+OS/TopographicArea_1/Multi Surface
+OS/TopographicArea_1/Cliff
+OS/TopographicArea_1/Slope
+OS/Woodland:3/Local/1
+OS/Woodland:3/National/1
+OS/Woodland:3/Regional/1
+OS/District_buildings/2
+OS/District_buildings/1
+OS/Local_buildings/3
+OS/Local_buildings/2.5
+OS/Local_buildings/1
+OS/Contours/Index
+OS/Contours/Normal
+OS/Surfacewater/National/1
+OS/Surfacewater/Regional/1
+OS/Surfacewater/Local
+OS/Foreshore/1
+OS/Ornament/1
+OS/TopographicLine/Property Closing Line
+OS/TopographicArea_2/Structure
+OS/TopographicArea_2/Manmade
+OS/TopographicArea_2/Building/1
+OS/TopographicArea_2/Bridge
+OS/TopographicArea_2/Rail Bridge
+OS/TopographicArea_2/Road Bridge
+OS/TopographicArea_2/Archway
+OS/TopographicLine/Step
+OS/TopographicLine/Mean High Water
+OS/TopographicLine/Traffic Calming
+OS/TopographicLine/Standard Gauge Track
+OS/TopographicLine/Mean Low Water
+OS/TopographicLine/Path
+OS/TopographicLine/Overhead Construction
+OS/TopographicLine/Culvert
+OS/TopographicLine/Pylon
+OS/TopographicLine/Ridge Or Rock Line
+OS/TopographicLine/Narrow Gauge Track
+OS/TopographicLine/Railway Buffer
+OS/TopographicLine/Tunnel Edge
+OS/TopographicLine/Line Of Posts
+OS/TopographicLine/Drain
+OS/TopographicArea_1/Building/1
+OS/TopographicLine/Default Line
+OS/TopographicLine/Building Outline
+OS/TopographicLine/Edge Line
+OS/TopographicLine/Road Or Track
+OS/TopographicLine/Building Division
+OS/TopographicLine/Inland water Line
+OS/TopographicLine/General Surface Natural Line
+OS/TopographicLine/Building Overhead Line
+OS/TopographicLine/Landform Natural Line
+OS/TopographicLine/Historic Interest Line
+OS/TopographicLine/Landform Manmade Line
+OS/TopographicLine/Unclassified
+OS/Waterlines/District
+OS/Waterlines/Local
+OS/Waterlines/MHW
+OS/Waterlines/MHW_1
+OS/Waterlines/MLW-2
+OS/Waterlines/MLW
+OS/Waterlines/MLW_1
+OS/Waterlines/National
+OS/Waterlines/Regional
+OS/Roads/Tunnels,<Null>
+OS/Roads/A Road,0_1
+OS/Roads/Motorway,0/1
+OS/Roads/Motorway,0_1
+OS/Roads/Primary,0/1
+OS/Roads/Primary,0_1
+OS/Roads/A Road,0/1
+OS/Roads/B Road,0/1
+OS/Roads/Minor,0/1
+OS/Roads/Local,0/1
+OS/Roads/Restricted,0/1
+OS/Roads/Guided Busway,0/1
+OS/Roads/A Road,0/0
+OS/Roads/B Road,0/0
+OS/Roads/Minor,0/0
+OS/Roads/Local,0/0
+OS/Roads/Restricted,0/0
+OS/Roads/Guided Busway,0/0
+OS/Roads/Motorway,0/0
+OS/Roads/Primary,0/0
+OS/Roads/Motorway,1/1
+OS/Roads/Motorway,1_1
+OS/Roads/Primary,1/1
+OS/Roads/Primary,1_1
+OS/Roads/A Road,1/1
+OS/Roads/A Road,1_1
+OS/Roads/B Road,1/1
+OS/Roads/Minor,1/1
+OS/Roads/Local,1/1
+OS/Roads/Restricted,1/1
+OS/Roads/Guided Busway,1/1
+OS/Roads/A Road,1/0
+OS/Roads/B Road,1/0
+OS/Roads/Minor,1/0
+OS/Roads/Local,1/0
+OS/Roads/Restricted,1/0
+OS/Roads/Guided Busway,1/0
+OS/Roads/Motorway,1/0
+OS/Roads/Primary,1/0
+OS/Roads/Motorway,2/1
+OS/Roads/Motorway,2_1
+OS/Roads/Primary,2/1
+OS/Roads/Primary,2_1
+OS/Roads/Minor,2/1
+OS/Roads/Motorway,2/0
+OS/Roads/Primary,2/0
+OS/Roads/Minor,2/0
+OS/Railways/Multi Track
+OS/Railways/Narrow Gauge
+OS/Railways/Single Track
+OS/Railways/Tunnel
+OS/ETL
+OS/Railway_stations/Light Rapid Transit Station
+OS/Railway_stations/Light Rapid Transit Station And London Underground Station
+OS/Railway_stations/Light Rapid Transit Station And London Underground Station_1
+OS/Railway_stations/Light Rapid Transit Station And Railway Station
+OS/Railway_stations/London Underground Station
+OS/Railway_stations/Railway Station
+OS/Railway_stations/Railway Station And London Underground Station
+OS/Railway_stations/Railway Station And London Underground Station_1
+OS/Airports
+OS/TopographicPoint/Spot Height
+OS/TopographicPoint/Site Of Heritage
+OS/TopographicPoint/Positioned Nonconiferous Tree
+OS/TopographicPoint/Inland Water
+OS/TopographicPoint/Roadside
+OS/TopographicPoint/Overhead Construction
+OS/TopographicPoint/Rail
+OS/TopographicPoint/Positioned Coniferous Tree
+OS/TopographicPoint/Triangulation Point Or Pillar
+OS/TopographicPoint/Historic Interest
+OS/TopographicPoint/Landform
+OS/TopographicPoint/Tidal Water
+OS/TopographicPoint/Structure
+OS/CartographicSymbol/Culvert Symbol
+OS/CartographicSymbol/Bench Mark Symbol
+OS/CartographicSymbol/Road Related Flow Symbol
+OS/Names/National/Capital:1
+OS/Names/National/Country
+OS/CartographicText/label/Small Buildings - Rotate Central (1:700)
+OS/CartographicText/label/Height - NE (1:1400)
+OS/CartographicText/label/Buildings - NE (1:700)
+OS/CartographicText/label/Roads - NE (1:1400)
+OS/CartographicText/label/Roads - NE (1:700)
+OS/CartographicText/label/Buildings - Central (1:700)
+OS/CartographicText/label/Buildings - North (1:700)
+OS/CartographicText/label/Height - North (1:1400)
+OS/CartographicText/label/Roads - South (1:1400)
+OS/CartographicText/label/Roads - North (1:1400)
+OS/CartographicText/label/Roads - Central (1:1400)
+OS/CartographicText/label/Roads - South (1:700)
+OS/CartographicText/label/Roads - North (1:700)
+OS/CartographicText/label/Roads - Central (1:700)
+OS/CartographicText/label/Buildings - South (1:700)
+OS/CartographicText/label/Height - South (1:1400)
+OS/CartographicText/label/Water - Central (1:1400)
+OS/CartographicText/label/Water - North (1:1400)
+OS/CartographicText/label/Roads - SW (1:1400)
+OS/CartographicText/label/Roads - SW (1:700)
+OS/CartographicText/label/Buildings - SW (1:700)
+OS/CartographicText/label/Height - SW (1:1400)
+OS/CartographicText/label/Water - NE (1:1400)
+OS/CartographicText/label/Buildings - NW (1:700)
+OS/CartographicText/label/Height - NW (1:1400)
+OS/CartographicText/label/Water - SE (1:1400)
+OS/CartographicText/label/Roads - NW (1:1400)
+OS/CartographicText/label/Roads - NW (1:700)
+OS/CartographicText/label/Buildings - Rotate Central (1:700)
+OS/CartographicText/label/Water - South (1:1400)
+OS/CartographicText/label/Roads - Rotate Central (1:1400)
+OS/CartographicText/label/Roads - Rotate Central (1:700)
+OS/CartographicText/label/Height - Central (1:1400)
+OS/CartographicText/label/Water - SW (1:1400)
+OS/CartographicText/label/Buildings - SE (1:700)
+OS/CartographicText/label/Roads - SE (1:1400)
+OS/CartographicText/label/Roads - SE (1:700)
+OS/CartographicText/label/Water - NW (1:1400)
+OS/CartographicText/label/Height - SE (1:1400)
+OS/CartographicText/label/Water - Rotate West (1:1400)
+OS/CartographicText/label/Water - Rotate Central (1:1400)
+OS/CartographicText/label/Water - Rotate Central (1:700)
+OS/CartographicText/label/Water - Central (1:700)
+OS/CartographicText/label/Water - North (1:700)
+OS/CartographicText/label/Water - NE (1:700)
+OS/CartographicText/label/Water - SE (1:700)
+OS/CartographicText/label/Water - South (1:700)
+OS/CartographicText/label/Water - SW (1:700)
+OS/CartographicText/label/Water - NW(1:700)
+OS/CartographicText/label/Water - Rotate East (1:1400)
+OS/CartographicText/label/Water - Rotate West (1:700)
+OS/CartographicText/label/Small Buildings - Rotate East (1:700)
+OS/CartographicText/label/Roads - Rotate West (1:1400)
+OS/CartographicText/label/Roads - Rotate West (1:700)
+OS/CartographicText/label/Roads - Rotate East (1:1400)
+OS/CartographicText/label/Roads - Rotate East (1:700)
+OS/CartographicText/label/Buildings - Rotate West (1:700)
+OS/CartographicText/label/Height - West (1:1400)
+OS/CartographicText/label/Height - East (1:1400)
+OS/CartographicText/label/Water - Rotate East (1:700)
+OS/CartographicText/label/Buildings - Rotate East (1:700)
+OS/CartographicText/label/Small Buildings - Rotate West (1:700)
+OS/CartographicText/label/Historic - Rotate West (1:1400)
+OS/CartographicText/label/Historic - NW (1:1400)
+OS/CartographicText/label/Historic - SW (1:1400)
+OS/CartographicText/label/Historic - South (1:1400)
+OS/CartographicText/label/Historic - SE (1:1400)
+OS/CartographicText/label/Historic - NE (1:1400)
+OS/CartographicText/label/Historic - North (1:1400)
+OS/CartographicText/label/Historic - Central (1:1400)
+OS/CartographicText/label/Historic - Rotate Central (1:1400)
+OS/CartographicText/label/Historic - Rotate East (1:1400)
+OS/CartographicText/label/Natural - Rotate Central (1:1400)
+OS/CartographicText/label/Natural - Rotate East (1:1400)
+OS/CartographicText/label/Natural - Rotate West (1:1400)
+OS/CartographicText/label/Natural - Central (1:1400)
+OS/CartographicText/label/Natural - North (1:1400)
+OS/CartographicText/label/Natural - NE (1:1400)
+OS/CartographicText/label/Natural - SE (1:1400)
+OS/CartographicText/label/Natural - South (1:1400)
+OS/CartographicText/label/Natural - SW (1:1400)
+OS/CartographicText/label/Natural - NW (1:1400)
+OS/CartographicText/label/General - Rotate West (1:1400)
+OS/CartographicText/label/General - Rotate West (1:700)
+OS/CartographicText/label/General - Rotate East (1:1400)
+OS/CartographicText/label/General - Rotate East (1:700)
+OS/CartographicText/label/General - Rotate Central (1:1400)
+OS/CartographicText/label/General - Rotate Central (1:700)
+OS/CartographicText/label/General - South (1:1400)
+OS/CartographicText/label/General - South (1:700)
+OS/CartographicText/label/General - NW (1:1400)
+OS/CartographicText/label/General - NW (1:700)
+OS/CartographicText/label/General - SW (1:1400)
+OS/CartographicText/label/General - SW (1:700)
+OS/CartographicText/label/General - SE (1:1400)
+OS/CartographicText/label/General - SE (1:700)
+OS/CartographicText/label/General - NE (1:1400)
+OS/CartographicText/label/General - NE (1:700)
+OS/CartographicText/label/General - North (1:1400)
+OS/CartographicText/label/General - North (1:700)
+OS/CartographicText/label/General - Central (1:1400)
+OS/CartographicText/label/General - Central (1:700)
+OS/Roads/label/Local Road 2800-22400
+OS/Roads/label/Local Road 22400-44800
+OS/Roads/label/Minor Road 2800-22400
+OS/Roads/label/Minor Road 22400-89600
+OS/Names/Local/Greenspace:1
+OS/Names/Local/Sites
+OS/Names/Local/Landform:1
+OS/Names/District/Landform:2
+OS/Names/District/Landcover:3
+OS/Names/Local/Landcover:2
+OS/Names/District/Water:2
+OS/Names/Local/Water:1
+OS/Names/District/Woodland:2
+OS/Names/Local/Woodland:1
+OS/Roads/label/A & B Road 2800-11200
+OS/Roads/label/A & B Road 11200-22400
+OS/Roads/label/A & B Road 22400-358400
+OS/Roads/label/A & B Road Name 2800-22400
+OS/Roads/label/A & B Road Name 22400-89600
+OS/Railway_stations/label/Station names 22400-89600
+OS/Railway_stations/label/Station names 2800-22400
+OS/Names/Local/Small Settlement
+OS/Names/Local/Hamlet (Local)
+OS/Names/District/Hamlet:2
+OS/Names/Regional/Hamlet:1
+OS/Names/Local/Suburban Area:3
+OS/Names/District/Suburban Area:2
+OS/Names/Regional/Suburban Area:1
+OS/Names/Regional/Landcover:1
+OS/Roads/label/Primary 2800-22400
+OS/Roads/label/Primary 22400-179200
+OS/Roads/label/Primary 179200-716800
+OS/Roads/label/Primary Name 2800-44800
+OS/Names/District/Village:3
+OS/Names/Regional/Village:1
+OS/Roads/label/Motorway 2800-22400
+OS/Roads/label/Motorway 22400-179200
+OS/Roads/label/Motorway 179200-2867200
+OS/Airports/label/Airport names 22400-179200
+OS/Airports/label/Airport names 2800-22400
+OS/Names/District/National Park:3
+OS/Names/Local/Motorway Junctions
+OS/Names/Local/Village:1
+OS/Names/Local/Village:3
+OS/Names/Local/Town:4
+OS/Names/District/Town:1
+OS/Names/Regional/Town:2
+OS/Names/National/Town:3
+OS/Names/Regional/National Park:2
+OS/Names/National/National Park:1
+OS/Names/Local/City:3
+OS/Names/District/City:4
+OS/Names/Regional/City:1
+OS/Names/National/City:2
+OS/Names/Local/Capital:3
+OS/Names/District/Capital:4
+OS/Names/Regional/Capital:2
+OS/Names/National/Capital:1/label/Capital National
+OS/Names/National/Country/label/Country National
+OS/Names/National/Capital:1/label/Capital National 1:5.7m+
+OS/Names/National/Country/label/Country National 1:5.7m+

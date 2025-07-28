@@ -10,6 +10,8 @@ from api.style_template_dark import style_template_dark
 from api.style_template_open_zoomstack_outdoor import style_template_open_zoomstack_outdoor
 
 from api.style_template_ngd_monochrome import style_template_ngd_monochrome
+from api.style_template_ngd_outline import style_template_ngd_outline
+
 from api.style_template_ngd_base import style_template_ngd_base
 
 from urllib.parse import unquote
@@ -240,11 +242,11 @@ def apply_restyles(style_template, restyle_ops):
         target = op.get('target_layer', None)
         result = restyle_template(result, bg, fg, target)
     return result
-
+'''
 @app.route('/')
 def root():
     return redirect('/demo')
-
+'''
 @app.route('/outline_style')
 def outline_style():
     restyle_param = request.args.get('restyle', None)
@@ -326,20 +328,20 @@ def ngd_monochrome_style():
         result = restyle_template(style_template_ngd_monochrome, bg_colour, fg_colour, target_layer)
     return Response(result, mimetype='text/plain')
 
-@app.route('/ngd_base_style')
-def ngd_base_style():
+@app.route('/ngd_outline_style')
+def ngd_outline_style():
     restyle_param = request.args.get('restyle', None)
     if restyle_param:
         try:
             restyle_ops = json.loads(unquote(restyle_param))
-            result = apply_restyles(style_template_ngd_base, restyle_ops)
+            result = apply_restyles(style_template_ngd_outline, restyle_ops)
         except Exception:
             return Response("Invalid restyle parameter", status=400)
     else:
         bg_colour = request.args.get('background_colour', '255,255,255')
         fg_colour = request.args.get('foreground_colour', '0,0,0')
         target_layer = request.args.get('target_layer', None)
-        result = restyle_template(style_template_ngd_base, bg_colour, fg_colour, target_layer)
+        result = restyle_template(style_template_ngd_outline, bg_colour, fg_colour, target_layer)
     return Response(result, mimetype='text/plain')
 
 @app.route('/demo')
@@ -350,40 +352,9 @@ def demo():
 def demo_ngd():
     return render_template('demo_ngd.html')
 
-@app.route('/layer_ids.txt')
-def layer_ids():
-    return render_template('layer_ids.txt')
-@app.route('/layer_ids_ngd.txt')
-def layer_ids_ngd():
-    return render_template('layer_ids_ngd.txt')
-@app.route('/layer_ids_ozs.txt')
-def layer_ids_ozs():
-    return render_template('layer_ids_ozs.txt')
+## Removed layer_ids.txt, layer_ids_ngd.txt, and layer_ids_ozs.txt routes. Serve these as static files instead.
 
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5002)
 
-# New route: /make_monochrome?style=filename.json
-@app.route('/make_monochrome')
-def make_monochrome():
-    style_filename = request.args.get('style')
-    if not style_filename:
-        return jsonify({'error': 'Missing style parameter'}), 400
-    # Only allow .json files in root folder
-    if not style_filename.endswith('.json') or '/' in style_filename or '\\' in style_filename:
-        return jsonify({'error': 'Invalid filename'}), 400
-    style_path = os.path.join(app.root_path, '..', style_filename)
-    if not os.path.isfile(style_path):
-        return jsonify({'error': f'File {style_filename} not found'}), 404
-    try:
-        with open(style_path, 'r', encoding='utf-8') as f:
-            style_data = f.read()
-        mono_data = restyle_ngd_template_to_monochrome(style_data)
-        mono_filename = f"mono_{style_filename}"
-        mono_path = os.path.join(app.root_path, '..', mono_filename)
-        with open(mono_path, 'w', encoding='utf-8') as f:
-            f.write(mono_data)
-        return jsonify({'success': True, 'output': mono_filename}), 200
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500

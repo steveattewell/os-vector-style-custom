@@ -1,0 +1,846 @@
+background
+Background
+European_land/1
+OS/Zoomstack/GB_land/1
+OS/Zoomstack/National_parks/1
+OS/Zoomstack/Urban_areas/National/1
+OS/Zoomstack/Urban_areas/Regional/1
+OS/Zoomstack/Functional_sites/Air Transport/1
+OS/Zoomstack/Functional_sites/Education/1
+OS/Zoomstack/Functional_sites/Medical Care/1
+OS/Zoomstack/Functional_sites/Road Transport/1
+OS/Zoomstack/Functional_sites/Water Transport/1
+OS/Zoomstack/Greenspace:2/1
+OS/Zoomstack/Greenspace:2/0
+OS/Zoomstack/Woodland:3/Local/1
+OS/Zoomstack/Woodland:3/National/1
+OS/Zoomstack/Woodland:3/Regional/1
+OS/Zoomstack/District_buildings/1
+OS/Zoomstack/Local_buildings/1
+OS/Zoomstack/Contours/Index
+OS/Zoomstack/Contours/Normal
+OS/Zoomstack/Surfacewater/Local
+OS/Zoomstack/Surfacewater/National/1
+OS/Zoomstack/Surfacewater/Regional/1
+OS/Zoomstack/Foreshore/1
+OS/Zoomstack/Ornament/1
+OS/Zoomstack/Waterlines/District
+OS/Zoomstack/Waterlines/Local
+OS/Zoomstack/Waterlines/Local_1
+OS/Zoomstack/Waterlines/MHW
+OS/Zoomstack/Waterlines/MHW_1
+OS/Zoomstack/Waterlines/MLW
+OS/Zoomstack/Waterlines/MLW_1
+OS/Zoomstack/Waterlines/National
+OS/Zoomstack/Waterlines/Regional
+OS/Zoomstack/Waterlines/Regional_1
+OS/Zoomstack/Roads/Tunnels,<Null>
+OS/Zoomstack/Roads/A Road,0_1
+OS/Zoomstack/Roads/Motorway,0/1
+OS/Zoomstack/Roads/Motorway,0_1
+OS/Zoomstack/Roads/Primary,0/1
+OS/Zoomstack/Roads/Primary,0_1
+OS/Zoomstack/Roads/A Road,0/1
+OS/Zoomstack/Roads/B Road,0/1
+OS/Zoomstack/Roads/Minor,0/1
+OS/Zoomstack/Roads/Local,0/1
+OS/Zoomstack/Roads/Restricted,0/1
+OS/Zoomstack/Roads/Guided Busway,0/1
+OS/Zoomstack/Roads/A Road,0/0
+OS/Zoomstack/Roads/B Road,0/0
+OS/Zoomstack/Roads/Minor,0/0
+OS/Zoomstack/Roads/Local,0/0
+OS/Zoomstack/Roads/Restricted,0/0
+OS/Zoomstack/Roads/Guided Busway,0/0
+OS/Zoomstack/Roads/Motorway,0/0
+OS/Zoomstack/Roads/Primary,0/0
+OS/Zoomstack/Roads/Motorway,1/1
+OS/Zoomstack/Roads/Motorway,1_1
+OS/Zoomstack/Roads/Primary,1/1
+OS/Zoomstack/Roads/Primary,1_1
+OS/Zoomstack/Roads/A Road,1/1
+OS/Zoomstack/Roads/A Road,1_1
+OS/Zoomstack/Roads/B Road,1/1
+OS/Zoomstack/Roads/Minor,1/1
+OS/Zoomstack/Roads/Local,1/1
+OS/Zoomstack/Roads/Restricted,1/1
+OS/Zoomstack/Roads/Guided Busway,1/1
+OS/Zoomstack/Roads/A Road,1/0
+OS/Zoomstack/Roads/B Road,1/0
+OS/Zoomstack/Roads/Minor,1/0
+OS/Zoomstack/Roads/Local,1/0
+OS/Zoomstack/Roads/Restricted,1/0
+OS/Zoomstack/Roads/Guided Busway,1/0
+OS/Zoomstack/Roads/Motorway,1/0
+OS/Zoomstack/Roads/Primary,1/0
+OS/Zoomstack/Roads/Motorway,2/1
+OS/Zoomstack/Roads/Motorway,2_1
+OS/Zoomstack/Roads/Primary,2/1
+OS/Zoomstack/Roads/Primary,2_1
+OS/Zoomstack/Roads/Minor,2/1
+OS/Zoomstack/Roads/Motorway,2/0
+OS/Zoomstack/Roads/Primary,2/0
+OS/Zoomstack/Roads/Minor,2/0
+OS/Zoomstack/Railways/Multi Track
+OS/Zoomstack/Railways/Narrow Gauge
+OS/Zoomstack/Railways/Single Track
+OS/Zoomstack/Railways/Tunnel
+OS/Zoomstack/ETL
+OS/Zoomstack/Railway_stations/Light Rapid Transit Station
+OS/Zoomstack/Railway_stations/Light Rapid Transit Station And London Underground Station
+OS/Zoomstack/Railway_stations/Light Rapid Transit Station And London Underground Station_1
+OS/Zoomstack/Railway_stations/Light Rapid Transit Station And Railway Station
+OS/Zoomstack/Railway_stations/London Underground Station
+OS/Zoomstack/Railway_stations/Railway Station
+OS/Zoomstack/Railway_stations/Railway Station And London Underground Station
+OS/Zoomstack/Railway_stations/Railway Station And London Underground Station_1
+OS/Zoomstack/Airports
+OS/Zoomstack/Names/Local/Greenspace:1
+OS/Zoomstack/Names/Local/Sites
+OS/Zoomstack/Names/Local/Landform:1
+OS/Zoomstack/Names/Local/Landcover:3
+OS/Zoomstack/Names/Local/Water:1
+OS/Zoomstack/Names/Local/Woodland:2
+OS/Zoomstack/Names/Local/Motorway Junctions
+OS/Zoomstack/Names/Local/Hamlet (Local)
+OS/Zoomstack/Names/Local/Small Settlement
+OS/Zoomstack/Names/Local/Suburban Area:1
+OS/Zoomstack/Names/Local/Village:2
+OS/Zoomstack/Names/Local/Town:4
+OS/Zoomstack/Names/Local/City:4
+OS/Zoomstack/Names/Local/Capital:2
+OS/Zoomstack/Names/District/National Park:2
+OS/Zoomstack/Names/District/Landform:2
+OS/Zoomstack/Names/District/Landcover:2
+OS/Zoomstack/Names/District/Water:2
+OS/Zoomstack/Names/District/Woodland:1
+OS/Zoomstack/Names/District/Hamlet:1
+OS/Zoomstack/Names/District/Suburban Area:2
+OS/Zoomstack/Names/District/Village:3
+OS/Zoomstack/Names/District/Town:1
+OS/Zoomstack/Names/District/City:1
+OS/Zoomstack/Names/District/Capital:1
+OS/Zoomstack/Names/Regional/National Park:3
+OS/Zoomstack/Names/Regional/Landcover:1
+OS/Zoomstack/Names/Regional/Hamlet:2
+OS/Zoomstack/Names/Regional/Suburban Area:3
+OS/Zoomstack/Names/Regional/Village:1
+OS/Zoomstack/Names/Regional/Town:2
+OS/Zoomstack/Names/Regional/City:3
+OS/Zoomstack/Names/Regional/Capital:4
+OS/Zoomstack/Names/National/National Park:1
+OS/Zoomstack/Names/National/Town:3
+OS/Zoomstack/Names/National/City:2
+OS/Zoomstack/Names/National/Capital:3
+OS/Zoomstack/Names/National/Country
+OS/NGD/lnd_fts_land/Arable Or Grazing Land/1
+OS/NGD/lnd_fts_land/Bare Earth Or Grass
+OS/NGD/lnd_fts_land/Boulder/2
+OS/NGD/lnd_fts_land/Boulder/0
+OS/NGD/lnd_fts_land/Boulders Or Rock/2
+OS/NGD/lnd_fts_land/Boulders Or Rock/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland And Marsh/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland And Marsh/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland And Scattered Coniferous Trees/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland And Scattered Coniferous Trees/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland And Scattered Mixed Trees/2
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland And Scattered Mixed Trees/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland And Scattered Non-Coniferous Trees/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland And Scattered Non-Coniferous Trees/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland Or  Marsh/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Heath Or Rough Grassland Or  Marsh/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Marsh/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Marsh/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Mud/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Mud/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Mud And Sand Or Shingle/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Mud And Sand Or Shingle/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Sand Or Shingle/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Sand Or Shingle/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Scattered Coniferous Trees/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Scattered Coniferous Trees/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Scattered Mixed Trees/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Scattered Mixed Trees/0
+OS/NGD/lnd_fts_land/Boulders Or Rock And Scattered Non-Coniferous Trees/1
+OS/NGD/lnd_fts_land/Boulders Or Rock And Scattered Non-Coniferous Trees/0
+OS/NGD/lnd_fts_land/Boulders Or Rock and Heath Or Rough Grassland And Scattered Mixed Trees/1
+OS/NGD/lnd_fts_land/Boulders Or Rock and Heath Or Rough Grassland And Scattered Mixed Trees/0
+OS/NGD/lnd_fts_land/Coniferous Trees/1
+OS/NGD/lnd_fts_land/Coniferous Trees/0
+OS/NGD/lnd_fts_land/Coniferous Trees And Scattered Boulders Or Scattered Rock/1
+OS/NGD/lnd_fts_land/Coniferous Trees And Scattered Boulders Or Scattered Rock/0
+OS/NGD/lnd_fts_land/Coniferous Trees And Scattered Boulders Or Scattered Rock And Scrub/1
+OS/NGD/lnd_fts_land/Coniferous Trees And Scattered Boulders Or Scattered Rock And Scrub/0
+OS/NGD/lnd_fts_land/Coniferous Trees And Scrub/1
+OS/NGD/lnd_fts_land/Coniferous Trees And Scrub/0
+OS/NGD/lnd_fts_land/Construction Site/1
+OS/NGD/lnd_fts_land/Firing Point/1
+OS/NGD/lnd_fts_land/Floral Clock/1
+OS/NGD/lnd_fts_land/Gallops/1
+OS/NGD/lnd_fts_land/Games Court/1
+OS/NGD/lnd_fts_land/Heath/1
+OS/NGD/lnd_fts_land/Heath/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Bouilders Or Rock And Scattered Mixed Trees/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Bouilders Or Rock And Scattered Mixed Trees/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Marsh/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Marsh/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Marsh And Scattered Coniferous Trees/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Marsh And Scattered Coniferous Trees/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Marsh And Scattered Mixed Trees/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Marsh And Scattered Mixed Trees/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Marsh And Scattered Non-Coniferous Trees/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Marsh And Scattered Non-Coniferous Trees/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Marsh And Scrub/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Marsh And Scrub/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Sand Or Shingle/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Sand Or Shingle/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Boulders Or Scattered Rock/2
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Boulders Or Scattered Rock/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Boulders Or Scattered Rock And Scrub/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Boulders Or Scattered Rock And Scrub/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Coniferous Trees/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Coniferous Trees/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Coniferous Trees And Scrub/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Coniferous Trees And Scrub/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Mixed Trees/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Mixed Trees/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Mixed Trees And Scrub/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Mixed Trees And Scrub/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Non-Coniferous Trees/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Non-Coniferous Trees/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Non-Coniferous Trees And Scrub/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Non-Coniferous Trees And Scrub/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Rock/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Rock/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Rock And Scrub/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scattered Rock And Scrub/0
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scrub/1
+OS/NGD/lnd_fts_land/Heath Or Rough Grassland And Scrub/0
+OS/NGD/lnd_fts_land/Helipad/1
+OS/NGD/lnd_fts_land/Inspection Cover/1
+OS/NGD/lnd_fts_land/Landfill/1
+OS/NGD/lnd_fts_land/Livestock Pen/1
+OS/NGD/lnd_fts_land/Made Surface/1
+OS/NGD/lnd_fts_land/Marsh/1
+OS/NGD/lnd_fts_land/Marsh/0
+OS/NGD/lnd_fts_land/Marsh And Heath Or Rough Grassland And Scattered Coniferous Trees/1
+OS/NGD/lnd_fts_land/Marsh And Heath Or Rough Grassland And Scattered Coniferous Trees/0
+OS/NGD/lnd_fts_land/Marsh And Non-Coniferous Trees/1
+OS/NGD/lnd_fts_land/Marsh And Non-Coniferous Trees/0
+OS/NGD/lnd_fts_land/Marsh And Non-Coniferous Trees And Scrub/1
+OS/NGD/lnd_fts_land/Marsh And Non-Coniferous Trees And Scrub/0
+OS/NGD/lnd_fts_land/Marsh And Scattered Boulders Or Scattered Rock/1
+OS/NGD/lnd_fts_land/Marsh And Scattered Boulders Or Scattered Rock/0
+OS/NGD/lnd_fts_land/Marsh And Scrub/1
+OS/NGD/lnd_fts_land/Marsh And Scrub/0
+OS/NGD/lnd_fts_land/Mixed Trees/1
+OS/NGD/lnd_fts_land/Mixed Trees/0
+OS/NGD/lnd_fts_land/Mixed Trees And Scattered Boulders Or Scattered Rock/1
+OS/NGD/lnd_fts_land/Mixed Trees And Scattered Boulders Or Scattered Rock/0
+OS/NGD/lnd_fts_land/Mixed Trees And Scattered Boulders Or Scattered Rock And Scrub/1
+OS/NGD/lnd_fts_land/Mixed Trees And Scattered Boulders Or Scattered Rock And Scrub/0
+OS/NGD/lnd_fts_land/Mixed Trees And Scrub/1
+OS/NGD/lnd_fts_land/Mixed Trees And Scrub/0
+OS/NGD/lnd_fts_land/Mud/1
+OS/NGD/lnd_fts_land/Mud And Sand Or Shingle/1
+OS/NGD/lnd_fts_land/Non-Coniferous Trees/1
+OS/NGD/lnd_fts_land/Non-Coniferous Trees/0
+OS/NGD/lnd_fts_land/Non-Coniferous Trees And Scattered Boulders Or Scattered Rock/1
+OS/NGD/lnd_fts_land/Non-Coniferous Trees And Scattered Boulders Or Scattered Rock/0
+OS/NGD/lnd_fts_land/Non-Coniferous Trees And Scattered Boulders Or Scattered Rock And Scrub/1
+OS/NGD/lnd_fts_land/Non-Coniferous Trees And Scattered Boulders Or Scattered Rock And Scrub/0
+OS/NGD/lnd_fts_land/Non-Coniferous Trees And Scrub/1
+OS/NGD/lnd_fts_land/Non-Coniferous Trees And Scrub/0
+OS/NGD/lnd_fts_land/Orchard/1
+OS/NGD/lnd_fts_land/Orchard/0
+OS/NGD/lnd_fts_land/Peat/1
+OS/NGD/lnd_fts_land/Quarry/1
+OS/NGD/lnd_fts_land/Residential Garden/1
+OS/NGD/lnd_fts_land/Runway/1
+OS/NGD/lnd_fts_land/Saltmarsh/1
+OS/NGD/lnd_fts_land/Saltmarsh/0
+OS/NGD/lnd_fts_land/Sand Or Shingle/1
+OS/NGD/lnd_fts_land/Scattered Boulders Or Scattered Rock/1
+OS/NGD/lnd_fts_land/Scattered Boulders Or Scattered Rock/0
+OS/NGD/lnd_fts_land/Scattered Boulders Or Scattered Rock And Scattered Coniferous Trees/1
+OS/NGD/lnd_fts_land/Scattered Boulders Or Scattered Rock And Scattered Coniferous Trees/0
+OS/NGD/lnd_fts_land/Scattered Boulders Or Scattered Rock And Scattered Mixed Trees And Scrub/1
+OS/NGD/lnd_fts_land/Scattered Boulders Or Scattered Rock And Scattered Mixed Trees And Scrub/0
+OS/NGD/lnd_fts_land/Scattered Boulders Or Scattered Rock And Scattered Non-Coniferous Trees And Scrub/1
+OS/NGD/lnd_fts_land/Scattered Boulders Or Scattered Rock And Scattered Non-Coniferous Trees And Scrub/0
+OS/NGD/lnd_fts_land/Scattered Boulders Or Scattered Rock And Scrub/1
+OS/NGD/lnd_fts_land/Scattered Boulders Or Scattered Rock And Scrub/0
+OS/NGD/lnd_fts_land/Scattered Coniferous Trees/1
+OS/NGD/lnd_fts_land/Scattered Coniferous Trees/0
+OS/NGD/lnd_fts_land/Scattered Coniferous Trees And Scrub/1
+OS/NGD/lnd_fts_land/Scattered Coniferous Trees And Scrub/0
+OS/NGD/lnd_fts_land/Scattered Mixed Trees/1
+OS/NGD/lnd_fts_land/Scattered Mixed Trees/0
+OS/NGD/lnd_fts_land/Scattered Mixed Trees And Scrub/1
+OS/NGD/lnd_fts_land/Scattered Mixed Trees And Scrub/0
+OS/NGD/lnd_fts_land/Scattered Non-Coniferous Trees/1
+OS/NGD/lnd_fts_land/Scattered Non-Coniferous Trees/0
+OS/NGD/lnd_fts_land/Scattered Non-Coniferous Trees /1
+OS/NGD/lnd_fts_land/Scattered Non-Coniferous Trees /0
+OS/NGD/lnd_fts_land/Scattered Non-Coniferous Trees And Scrub/1
+OS/NGD/lnd_fts_land/Scattered Non-Coniferous Trees And Scrub/0
+OS/NGD/lnd_fts_land/Scree/1
+OS/NGD/lnd_fts_land/Scree/0
+OS/NGD/lnd_fts_land/Scrub/1
+OS/NGD/lnd_fts_land/Scrub/0
+OS/NGD/lnd_fts_land/Shellfish Farming on Mud And Sand Or Shingle/1
+OS/NGD/lnd_fts_land/Shellfish Farming on Sand Or Shingle/1
+OS/NGD/lnd_fts_land/Slipway/1
+OS/NGD/lnd_fts_land/Sloping Masonry/1
+OS/NGD/lnd_fts_land/Slurry Bed/1
+OS/NGD/lnd_fts_land/Spoil Heap/1
+OS/NGD/lnd_fts_land/Spreads/1
+OS/NGD/lnd_fts_land/Steps/1
+OS/NGD/lnd_fts_land/Target/1
+OS/NGD/lnd_fts_land/Taxiway/1
+OS/NGD/lnd_fts_land/Tennis Court/1
+OS/NGD/lnd_fts_land/Vineyard/1
+OS/NGD/lnd_fts_land/Watercress Bed/1
+OS/NGD/lnd_fts_land/Bare Earth Or Grass/outline
+OS/NGD/wtr_fts_water/Buried Open Reservoir/1
+OS/NGD/wtr_fts_water/Buried Open Water Tank/1
+OS/NGD/wtr_fts_water/Canal/1
+OS/NGD/wtr_fts_water/Canal And Reeds/1
+OS/NGD/wtr_fts_water/Canal Feeder/1
+OS/NGD/wtr_fts_water/Cascade/1
+OS/NGD/wtr_fts_water/Collects/1
+OS/NGD/wtr_fts_water/Coniferous Trees/1
+OS/NGD/wtr_fts_water/Coniferous Trees/0
+OS/NGD/wtr_fts_water/Cooling Pond/1
+OS/NGD/wtr_fts_water/Dew Pond/1
+OS/NGD/wtr_fts_water/Drain/1
+OS/NGD/wtr_fts_water/Fish Ladder/1
+OS/NGD/wtr_fts_water/Fish Lock/1
+OS/NGD/wtr_fts_water/Fish Trap/1
+OS/NGD/wtr_fts_water/Leat/1
+OS/NGD/wtr_fts_water/Lock/1
+OS/NGD/wtr_fts_water/Mill Leat/1
+OS/NGD/wtr_fts_water/Mineral Spring/1
+OS/NGD/wtr_fts_water/Mixed Trees In Water/1
+OS/NGD/wtr_fts_water/Moat/1
+OS/NGD/wtr_fts_water/Non-Coniferous Trees In Water/1
+OS/NGD/wtr_fts_water/Open Reservoir/1
+OS/NGD/wtr_fts_water/Open Reservoir And Reeds/1
+OS/NGD/wtr_fts_water/Open Reservoir With Solar Panels/1
+OS/NGD/wtr_fts_water/Open Tank Reservoir/1
+OS/NGD/wtr_fts_water/Open Water Tank/1
+OS/NGD/wtr_fts_water/Overflow/1
+OS/NGD/wtr_fts_water/Oyster Pit/1
+OS/NGD/wtr_fts_water/Paddling Pool/1
+OS/NGD/wtr_fts_water/Reed Bed For Waste Water/1
+OS/NGD/wtr_fts_water/Reeds In Water /1
+OS/NGD/wtr_fts_water/Reeds In Watercourse/1
+OS/NGD/wtr_fts_water/Scattered Coniferous Trees In Water/1
+OS/NGD/wtr_fts_water/Scattered Coniferous Trees In Water And Reeds/1
+OS/NGD/wtr_fts_water/Scattered Mixed Trees In Water/1
+OS/NGD/wtr_fts_water/Scattered Mixed Trees In Water And Reeds/1
+OS/NGD/wtr_fts_water/Scattered Non-Coniferous Trees In Water/1
+OS/NGD/wtr_fts_water/Scattered Non-Coniferous Trees In Water And Reeds/1
+OS/NGD/wtr_fts_water/Sea/1
+OS/NGD/wtr_fts_water/Settling Pond/1
+OS/NGD/wtr_fts_water/Sinks/1
+OS/NGD/wtr_fts_water/Spreads/1
+OS/NGD/wtr_fts_water/Spring/1
+OS/NGD/wtr_fts_water/Spring And Trough/1
+OS/NGD/wtr_fts_water/Spring As Source Of Watercourse/1
+OS/NGD/wtr_fts_water/Static Water As Source Of Watercourse/1
+OS/NGD/wtr_fts_water/Still Water/1
+OS/NGD/wtr_fts_water/Still Water With Solar Panels/1
+OS/NGD/wtr_fts_water/Swimming Pool/1
+OS/NGD/wtr_fts_water/Watercourse/1
+OS/NGD/wtr_fts_water/Watercress Bed/1
+OS/NGD/wtr_fts_water/Waterfall/1
+OS/NGD/lnd_fts_landform/Artificial Slope For Flood Controlling
+OS/NGD/lnd_fts_landform/Artificial Slope For Flood Or Water Controlling
+OS/NGD/lnd_fts_landform/Artificial Slope For Historic Purpose
+OS/NGD/lnd_fts_landform/Artificial Slope For Mineral Or Fuel Extraction
+OS/NGD/lnd_fts_landform/Artificial Slope For Other Built Environment
+OS/NGD/lnd_fts_landform/Artificial Slope For Screening
+OS/NGD/lnd_fts_landform/Artificial Slope For Transport
+OS/NGD/lnd_fts_landform/Artificial Slope For Unknown Purpose
+OS/NGD/lnd_fts_landform/Artificial Slope For Water Controlling
+OS/NGD/lnd_fts_landform/Burial Mound
+OS/NGD/lnd_fts_landform/Cliff
+OS/NGD/lnd_fts_landform/Coastal Slope
+OS/NGD/lnd_fts_landform/Ravine Slope
+OS/NGD/str_fts_compoundstructure/Aqueduct/1
+OS/NGD/str_fts_compoundstructure/Breakwater/1
+OS/NGD/str_fts_compoundstructure/Bridge/1
+OS/NGD/str_fts_compoundstructure/Clapper Bridge/1
+OS/NGD/str_fts_compoundstructure/Dam/1
+OS/NGD/str_fts_compoundstructure/Footbridge/1
+OS/NGD/str_fts_compoundstructure/Leisure Pier/1
+OS/NGD/str_fts_compoundstructure/Lift Bridge/1
+OS/NGD/str_fts_compoundstructure/Sluice/1
+OS/NGD/str_fts_compoundstructure/Swing Bridge/1
+OS/NGD/str_fts_compoundstructure/Tanker Berthing/1
+OS/NGD/str_fts_compoundstructure/Transporter Bridge/1
+OS/NGD/str_fts_compoundstructure/Underpass/1
+OS/NGD/str_fts_compoundstructure/Viaduct/1
+OS/NGD/wtr_ntwk_waterlink
+OS/NGD/trn_fts_roadtrackorpath/Central Reservation/1
+OS/NGD/trn_fts_roadtrackorpath/Cycle Way/1
+OS/NGD/trn_fts_roadtrackorpath/Escape Lane/1
+OS/NGD/trn_fts_roadtrackorpath/Ford/1
+OS/NGD/trn_fts_roadtrackorpath/Lay-by/1
+OS/NGD/trn_fts_roadtrackorpath/Level Crossing/1
+OS/NGD/trn_fts_roadtrackorpath/Path
+OS/NGD/trn_fts_roadtrackorpath/Path And Steps/1
+OS/NGD/trn_fts_roadtrackorpath/Path On Pipe/1
+OS/NGD/trn_fts_roadtrackorpath/Pavement/1
+OS/NGD/trn_fts_roadtrackorpath/Pavement And Steps/1
+OS/NGD/trn_fts_roadtrackorpath/Pedestrian Crossing/1
+OS/NGD/trn_fts_roadtrackorpath/Road
+OS/NGD/trn_fts_roadtrackorpath/Road Turntable/1
+OS/NGD/trn_fts_roadtrackorpath/Roofed Path/1
+OS/NGD/trn_fts_roadtrackorpath/Sand Drag/1
+OS/NGD/trn_fts_roadtrackorpath/Shared Use Carriageway/1
+OS/NGD/trn_fts_roadtrackorpath/Towing Path/1
+OS/NGD/trn_fts_roadtrackorpath/Track/1
+OS/NGD/trn_fts_roadtrackorpath/Traffic Calming/1
+OS/NGD/trn_fts_roadtrackorpath/Transport Curtilage /1
+OS/NGD/trn_fts_roadtrackorpath/Travelling Walkway/1
+OS/NGD/trn_fts_roadtrackorpath/Vehicle Dip/1
+OS/NGD/trn_fts_roadtrackorpath/Path/outline
+OS/NGD/trn_fts_roadtrackorpath/Road/outline
+OS/NGD/trn_fts_rail/Bare Earth Or Grass/1
+OS/NGD/trn_fts_rail/Coniferous Trees/1
+OS/NGD/trn_fts_rail/Coniferous Trees/0
+OS/NGD/trn_fts_rail/Coniferous Trees And Scrub/1
+OS/NGD/trn_fts_rail/Coniferous Trees And Scrub/0
+OS/NGD/trn_fts_rail/Heath Or Rough Grassland/1
+OS/NGD/trn_fts_rail/Heath Or Rough Grassland/0
+OS/NGD/trn_fts_rail/Heath Or Rough Grassland And Scrub/2
+OS/NGD/trn_fts_rail/Heath Or Rough Grassland And Scrub/0
+OS/NGD/trn_fts_rail/Made Surface/1
+OS/NGD/trn_fts_rail/Mixed Trees/2
+OS/NGD/trn_fts_rail/Mixed Trees/0
+OS/NGD/trn_fts_rail/Mixed Trees And Scrub/2
+OS/NGD/trn_fts_rail/Mixed Trees And Scrub/0
+OS/NGD/trn_fts_rail/Non-Coniferous Trees/1
+OS/NGD/trn_fts_rail/Non-Coniferous Trees/0
+OS/NGD/trn_fts_rail/Non-Coniferous Trees And Scrub/1
+OS/NGD/trn_fts_rail/Non-Coniferous Trees And Scrub/0
+OS/NGD/trn_fts_rail/Railway Traverse/1
+OS/NGD/trn_fts_rail/Rock/1
+OS/NGD/trn_fts_rail/Rock/0
+OS/NGD/trn_fts_rail/Sand Drag/1
+OS/NGD/trn_fts_rail/Scattered Coniferous Trees/1
+OS/NGD/trn_fts_rail/Scattered Coniferous Trees/0
+OS/NGD/trn_fts_rail/Scattered Coniferous Trees And Scrub/1
+OS/NGD/trn_fts_rail/Scattered Coniferous Trees And Scrub/0
+OS/NGD/trn_fts_rail/Scattered Mixed Trees/1
+OS/NGD/trn_fts_rail/Scattered Mixed Trees/0
+OS/NGD/trn_fts_rail/Scattered Mixed Trees And Scrub/1
+OS/NGD/trn_fts_rail/Scattered Mixed Trees And Scrub/0
+OS/NGD/trn_fts_rail/Scattered Non-Coniferous Trees/1
+OS/NGD/trn_fts_rail/Scattered Non-Coniferous Trees/0
+OS/NGD/trn_fts_rail/Scattered Non-Coniferous Trees And Scrub/1
+OS/NGD/trn_fts_rail/Scattered Non-Coniferous Trees And Scrub/0
+OS/NGD/trn_fts_rail/Scrub/1
+OS/NGD/trn_fts_rail/Scrub/0
+OS/NGD/trn_fts_rail/Sloping Masonry/1
+OS/NGD/trn_fts_rail/Turntable/1
+OS/NGD/bld_fts_buildingpart
+OS/NGD/str_fts_structure/Air Traffic Control Tower
+OS/NGD/str_fts_structure/Aircraft Landing Light
+OS/NGD/str_fts_structure/Aircraft Navigation Beacon
+OS/NGD/str_fts_structure/Arch
+OS/NGD/str_fts_structure/Bandstand
+OS/NGD/str_fts_structure/Bell And Light
+OS/NGD/str_fts_structure/Bell Tower
+OS/NGD/str_fts_structure/Boat Rollers
+OS/NGD/str_fts_structure/Boom
+OS/NGD/str_fts_structure/Boulder Structure/2
+OS/NGD/str_fts_structure/Boulder Structure/0
+OS/NGD/str_fts_structure/Boulders/2
+OS/NGD/str_fts_structure/Boulders/0
+OS/NGD/str_fts_structure/Broch
+OS/NGD/str_fts_structure/Burial Chamber
+OS/NGD/str_fts_structure/Buried Covered Reservoir
+OS/NGD/str_fts_structure/Buried Open Reservoir
+OS/NGD/str_fts_structure/Buried Open Storage Tank
+OS/NGD/str_fts_structure/Buried Storage Tank
+OS/NGD/str_fts_structure/Butt
+OS/NGD/str_fts_structure/Cable Gantry
+OS/NGD/str_fts_structure/Cairn
+OS/NGD/str_fts_structure/Caisson
+OS/NGD/str_fts_structure/Capstan
+OS/NGD/str_fts_structure/Chamber
+OS/NGD/str_fts_structure/Chambered Cairn
+OS/NGD/str_fts_structure/Chimney
+OS/NGD/str_fts_structure/Clock
+OS/NGD/str_fts_structure/Clock Tower
+OS/NGD/str_fts_structure/Conveyor
+OS/NGD/str_fts_structure/Cooling Tower
+OS/NGD/str_fts_structure/Crane
+OS/NGD/str_fts_structure/Cross
+OS/NGD/str_fts_structure/Cross And Fixed Structure
+OS/NGD/str_fts_structure/Cross Base
+OS/NGD/str_fts_structure/Daymark
+OS/NGD/str_fts_structure/Daymark and Light
+OS/NGD/str_fts_structure/Diving Platform
+OS/NGD/str_fts_structure/Dolphin
+OS/NGD/str_fts_structure/Double Wall/1
+OS/NGD/str_fts_structure/Dovecot
+OS/NGD/str_fts_structure/Dry Open Tank Reservoir
+OS/NGD/str_fts_structure/Dry Reservoir
+OS/NGD/str_fts_structure/Dry Weir
+OS/NGD/str_fts_structure/Electricity Metal Monopole
+OS/NGD/str_fts_structure/Electricity Pylon
+OS/NGD/str_fts_structure/Empty Dew Pond
+OS/NGD/str_fts_structure/Escalator/1
+OS/NGD/str_fts_structure/Fish Ladder
+OS/NGD/str_fts_structure/Fish Trap
+OS/NGD/str_fts_structure/Fishing Platform
+OS/NGD/str_fts_structure/Fixed Structure/1
+OS/NGD/str_fts_structure/Flare Stack
+OS/NGD/str_fts_structure/Floating Crane
+OS/NGD/str_fts_structure/Floating Structure
+OS/NGD/str_fts_structure/Floating Structure With Light
+OS/NGD/str_fts_structure/Flood Controlling Wall
+OS/NGD/str_fts_structure/Flood Or Water Controlling Wall
+OS/NGD/str_fts_structure/Flue
+OS/NGD/str_fts_structure/Fog Horn
+OS/NGD/str_fts_structure/Fountain
+OS/NGD/str_fts_structure/Gantry
+OS/NGD/str_fts_structure/Gas Holder
+OS/NGD/str_fts_structure/Gateway
+OS/NGD/str_fts_structure/Gazebo
+OS/NGD/str_fts_structure/Glasshouse/3
+OS/NGD/str_fts_structure/Glasshouse/2
+OS/NGD/str_fts_structure/Glasshouse/1
+OS/NGD/str_fts_structure/Glasshouse/0
+OS/NGD/str_fts_structure/Grandstand
+OS/NGD/str_fts_structure/Gravestone
+OS/NGD/str_fts_structure/Grid
+OS/NGD/str_fts_structure/Groyne
+OS/NGD/str_fts_structure/Hide
+OS/NGD/str_fts_structure/Historic Battery
+OS/NGD/str_fts_structure/Historic Vessel
+OS/NGD/str_fts_structure/Hoist
+OS/NGD/str_fts_structure/Holed Stone
+OS/NGD/str_fts_structure/Hopper
+OS/NGD/str_fts_structure/Hydraulic Ram
+OS/NGD/str_fts_structure/Inscribed Rock/2
+OS/NGD/str_fts_structure/Inscribed Rock/1
+OS/NGD/str_fts_structure/Inscribed Rock/0
+OS/NGD/str_fts_structure/Kiln
+OS/NGD/str_fts_structure/Lattice Tower
+OS/NGD/str_fts_structure/Leat
+OS/NGD/str_fts_structure/Lighting Tower
+OS/NGD/str_fts_structure/Lock
+OS/NGD/str_fts_structure/Lock Gate
+OS/NGD/str_fts_structure/Made Sealed Surface Covered with Solar Panels
+OS/NGD/str_fts_structure/Made Unsealed Surface Covered with Solar Panels 
+OS/NGD/str_fts_structure/Marked Rock
+OS/NGD/str_fts_structure/Marked Stone
+OS/NGD/str_fts_structure/Market Cross
+OS/NGD/str_fts_structure/Mast
+OS/NGD/str_fts_structure/Maze
+OS/NGD/str_fts_structure/Memorial Wall
+OS/NGD/str_fts_structure/Meterological Station
+OS/NGD/str_fts_structure/Mine Shaft
+OS/NGD/str_fts_structure/Motor Vehicle Weighbridge
+OS/NGD/str_fts_structure/Mound Of Earth
+OS/NGD/str_fts_structure/Moveable Glasshouse
+OS/NGD/str_fts_structure/Moveable Structure
+OS/NGD/str_fts_structure/Navigation Tower
+OS/NGD/str_fts_structure/Obelisk
+OS/NGD/str_fts_structure/Observation Platform
+OS/NGD/str_fts_structure/Open Sludge Tank
+OS/NGD/str_fts_structure/Open Slurry Storage Tank
+OS/NGD/str_fts_structure/Open Storage Tank
+OS/NGD/str_fts_structure/Ornamental Structure
+OS/NGD/str_fts_structure/Outfall
+OS/NGD/str_fts_structure/Overflow
+OS/NGD/str_fts_structure/Paddling Pool
+OS/NGD/str_fts_structure/Partially Buried Reservoir
+OS/NGD/str_fts_structure/Partially Buried Slurry Storage Tank 
+OS/NGD/str_fts_structure/Partially Buried Storage Tank
+OS/NGD/str_fts_structure/Partially Buried Storage Tank 
+OS/NGD/str_fts_structure/Path On Lock Gate
+OS/NGD/str_fts_structure/Pillar
+OS/NGD/str_fts_structure/Pipe Bridge
+OS/NGD/str_fts_structure/Pipeline
+OS/NGD/str_fts_structure/Plinth
+OS/NGD/str_fts_structure/Post And Stone
+OS/NGD/str_fts_structure/Pump
+OS/NGD/str_fts_structure/Pump Waste Water
+OS/NGD/str_fts_structure/Pump Water Controlling
+OS/NGD/str_fts_structure/Pump Water Distribution
+OS/NGD/str_fts_structure/Radar Tower
+OS/NGD/str_fts_structure/Radio Telescope
+OS/NGD/str_fts_structure/Rail Gantry
+OS/NGD/str_fts_structure/Rail Signal Gantry
+OS/NGD/str_fts_structure/Rail Signal Light
+OS/NGD/str_fts_structure/Rail Vehicle Weighbridge
+OS/NGD/str_fts_structure/Remains Of Cairn
+OS/NGD/str_fts_structure/Remains Of Chambered Cairn
+OS/NGD/str_fts_structure/Remains Of Cross
+OS/NGD/str_fts_structure/Retaining Wall/1
+OS/NGD/str_fts_structure/Road Gantry
+OS/NGD/str_fts_structure/Rock Shelter
+OS/NGD/str_fts_structure/Roofed Conveyor
+OS/NGD/str_fts_structure/Roofed Fish Trap
+OS/NGD/str_fts_structure/Roofed Hopper
+OS/NGD/str_fts_structure/Roofed Reservoir
+OS/NGD/str_fts_structure/Roofed Rowing Tank
+OS/NGD/str_fts_structure/Roofed Sludge Tank
+OS/NGD/str_fts_structure/Roofed Slurry Storage Tank
+OS/NGD/str_fts_structure/Roofed Storage Tank
+OS/NGD/str_fts_structure/Roofed Telescope
+OS/NGD/str_fts_structure/Ruined Structure
+OS/NGD/str_fts_structure/Ruined Supported Structure
+OS/NGD/str_fts_structure/Ruined Tower
+OS/NGD/str_fts_structure/Ruined Windmill
+OS/NGD/str_fts_structure/Satellite Dish
+OS/NGD/str_fts_structure/Sea Wall
+OS/NGD/str_fts_structure/Seat
+OS/NGD/str_fts_structure/Shaft
+OS/NGD/str_fts_structure/Shelter
+OS/NGD/str_fts_structure/Shooting Tower
+OS/NGD/str_fts_structure/Silo
+OS/NGD/str_fts_structure/Siren
+OS/NGD/str_fts_structure/Slipway
+OS/NGD/str_fts_structure/Sloping Masonry/2
+OS/NGD/str_fts_structure/Solar Panels
+OS/NGD/str_fts_structure/Solar Panels On Bare Earth Or Grass
+OS/NGD/str_fts_structure/Source Of Watercourse
+OS/NGD/str_fts_structure/Speakers Platform
+OS/NGD/str_fts_structure/Spring
+OS/NGD/str_fts_structure/Stand
+OS/NGD/str_fts_structure/Standing Stone
+OS/NGD/str_fts_structure/Statue
+OS/NGD/str_fts_structure/Steps
+OS/NGD/str_fts_structure/Stone
+OS/NGD/str_fts_structure/Stone Pillar
+OS/NGD/str_fts_structure/Supported Conveyor
+OS/NGD/str_fts_structure/Supported Flue Pipe
+OS/NGD/str_fts_structure/Supported Structure
+OS/NGD/str_fts_structure/Surge Shaft
+OS/NGD/str_fts_structure/Swimming Platform
+OS/NGD/str_fts_structure/Swimming Pool
+OS/NGD/str_fts_structure/Target
+OS/NGD/str_fts_structure/Telecommunications Mast
+OS/NGD/str_fts_structure/Telecommunications Tower
+OS/NGD/str_fts_structure/Terraces
+OS/NGD/str_fts_structure/Tide Gauge
+OS/NGD/str_fts_structure/Toboggan Run
+OS/NGD/str_fts_structure/Tomb
+OS/NGD/str_fts_structure/Tower
+OS/NGD/str_fts_structure/Travelling Conveyor
+OS/NGD/str_fts_structure/Travelling Crane
+OS/NGD/str_fts_structure/Travelling Radio Telescope
+OS/NGD/str_fts_structure/Travelling Structure
+OS/NGD/str_fts_structure/Trough
+OS/NGD/str_fts_structure/Upper Level Of Communication
+OS/NGD/str_fts_structure/Vehicle Dip
+OS/NGD/str_fts_structure/Ventilation Shaft
+OS/NGD/str_fts_structure/War Memorial
+OS/NGD/str_fts_structure/War Memorial Wall
+OS/NGD/str_fts_structure/Warning Light
+OS/NGD/str_fts_structure/Water Point
+OS/NGD/str_fts_structure/Water Storage Tank On Tower
+OS/NGD/str_fts_structure/Water Tower
+OS/NGD/str_fts_structure/Waterwheel
+OS/NGD/str_fts_structure/Weir/1
+OS/NGD/str_fts_structure/Well
+OS/NGD/str_fts_structure/Well As Spring
+OS/NGD/str_fts_structure/Wind Pump
+OS/NGD/str_fts_structure/Wind Turbine
+OS/NGD/str_fts_structureline/Aerial Walkway
+OS/NGD/str_fts_structureline/Baulk
+OS/NGD/str_fts_structureline/Boom
+OS/NGD/str_fts_structureline/Bottom Step Tread
+OS/NGD/str_fts_structureline/Breakwater
+OS/NGD/str_fts_structureline/Broken Feature
+OS/NGD/str_fts_structureline/Built Obstruction
+OS/NGD/str_fts_structureline/Butt
+OS/NGD/str_fts_structureline/Cable Bridge Or Gantry
+OS/NGD/str_fts_structureline/Cable Car
+OS/NGD/str_fts_structureline/Cable Way
+OS/NGD/str_fts_structureline/Cattle Grid
+OS/NGD/str_fts_structureline/Cattle Grid And Gate
+OS/NGD/str_fts_structureline/Chair Lift
+OS/NGD/str_fts_structureline/Conveyor
+OS/NGD/str_fts_structureline/Crane On Gantry
+OS/NGD/str_fts_structureline/Culvert Entrance
+OS/NGD/str_fts_structureline/Culvert Entrance And Issues
+OS/NGD/str_fts_structureline/Culvert Entrance And Outfall
+OS/NGD/str_fts_structureline/Culvert Entrance And Spring
+OS/NGD/str_fts_structureline/Dam
+OS/NGD/str_fts_structureline/Dry Leat
+OS/NGD/str_fts_structureline/Dry Weir
+OS/NGD/str_fts_structureline/Electricity Transmission Lines
+OS/NGD/str_fts_structureline/Fish Ladder Rung
+OS/NGD/str_fts_structureline/Floating Structure
+OS/NGD/str_fts_structureline/Flood Controlling Wall
+OS/NGD/str_fts_structureline/Flood Gate
+OS/NGD/str_fts_structureline/Flood Or Water Controlling Wall
+OS/NGD/str_fts_structureline/Flue
+OS/NGD/str_fts_structureline/Folly
+OS/NGD/str_fts_structureline/Gantry
+OS/NGD/str_fts_structureline/Gate On Bottom Step Tread
+OS/NGD/str_fts_structureline/Gate On Top Step Tread
+OS/NGD/str_fts_structureline/Gate or Barrier
+OS/NGD/str_fts_structureline/Groyne
+OS/NGD/str_fts_structureline/Hide
+OS/NGD/str_fts_structureline/Intermediate Step Tread
+OS/NGD/str_fts_structureline/Leading Step Tread
+OS/NGD/str_fts_structureline/Lighting Gantry
+OS/NGD/str_fts_structureline/Line Of Fence Posts
+OS/NGD/str_fts_structureline/Line Of Posts
+OS/NGD/str_fts_structureline/Loading Gauge
+OS/NGD/str_fts_structureline/Lock Gate
+OS/NGD/str_fts_structureline/Natural Subterranean Passage Portal
+OS/NGD/str_fts_structureline/Natural Subterranean Passage Wall
+OS/NGD/str_fts_structureline/Outfall
+OS/NGD/str_fts_structureline/Overflow
+OS/NGD/str_fts_structureline/Pedestrian Tunnel Or Subway Portal
+OS/NGD/str_fts_structureline/Pedestrian Tunnel Wall
+OS/NGD/str_fts_structureline/Pipe Bridge
+OS/NGD/str_fts_structureline/Pipeline
+OS/NGD/str_fts_structureline/Rail Gantry
+OS/NGD/str_fts_structureline/Rail Signal Gantry
+OS/NGD/str_fts_structureline/Rail Tunnel Portal
+OS/NGD/str_fts_structureline/Rail Tunnel Wall
+OS/NGD/str_fts_structureline/Retaining Wall
+OS/NGD/str_fts_structureline/Road Gantry
+OS/NGD/str_fts_structureline/Road Tunnel Portal
+OS/NGD/str_fts_structureline/Road Tunnel Wall
+OS/NGD/str_fts_structureline/Roofed Conveyor
+OS/NGD/str_fts_structureline/Sea Wall
+OS/NGD/str_fts_structureline/Shelter
+OS/NGD/str_fts_structureline/Ski Tow
+OS/NGD/str_fts_structureline/Sloping Masonry
+OS/NGD/str_fts_structureline/Sluice Gate
+OS/NGD/str_fts_structureline/Stone Row
+OS/NGD/str_fts_structureline/Subway Wall
+OS/NGD/str_fts_structureline/Supported Conveyor
+OS/NGD/str_fts_structureline/Top Step Tread
+OS/NGD/str_fts_structureline/Travelling Crane Rail
+OS/NGD/str_fts_structureline/Tube Or Metro Tunnel Portal
+OS/NGD/str_fts_structureline/Tube Or Metro Tunnel Wall
+OS/NGD/str_fts_structureline/Underground Conduit Portal
+OS/NGD/str_fts_structureline/Underground Conduit Wall
+OS/NGD/str_fts_structureline/Underground Flood Relief Channel Portal
+OS/NGD/str_fts_structureline/Underground Flood Relief Channel Wall
+OS/NGD/str_fts_structureline/Underpass Wall
+OS/NGD/str_fts_structureline/Vertical Cliff
+OS/NGD/str_fts_structureline/Vertical Cliff On Built Feature
+OS/NGD/str_fts_structureline/War Memorial
+OS/NGD/str_fts_structureline/War Memorial Wall
+OS/NGD/str_fts_structureline/Water Monitoring Device
+OS/NGD/str_fts_structureline/Water Transport Tunnel Portal
+OS/NGD/str_fts_structureline/Water Transport Tunnel Wall
+OS/NGD/str_fts_structureline/Watercourse Tunnel Portal
+OS/NGD/str_fts_structureline/Watercourse Tunnel Wall
+OS/NGD/str_fts_structureline/Weir
+OS/NGD/str_fts_structureline/Zip Line
+OS/NGD/str_fts_fieldboundary/Hedge
+OS/NGD/str_fts_fieldboundary/Other
+OS/NGD/str_fts_fieldboundary/Tree Canopy
+OS/NGD/str_fts_fieldboundary/Unknown
+OS/NGD/str_fts_fieldboundary/Wall
+OS/NGD/str_fts_fieldboundary/Wooded Strip
+OS/NGD/lnd_fts_landformline/Base Or Side Of Cliff
+OS/NGD/lnd_fts_landformline/Bottom Or Side Of Slope
+OS/NGD/lnd_fts_landformline/Cliff Edge
+OS/NGD/lnd_fts_landformline/Ridge Or Rock Line
+OS/NGD/lnd_fts_landformline/Side Of Natural Arch
+OS/NGD/lnd_fts_landformline/Top Of Slope
+OS/NGD/trn_fts_roadline/Sloping Masonry: Central Reservation
+OS/NGD/trn_fts_roadline/Traffic Calming
+OS/NGD/trn_fts_cartographicraildetail/Railway Buffer
+OS/NGD/trn_fts_cartographicraildetail/Railway Rail
+OS/NGD/trn_ntwk_pathlink/Path
+OS/NGD/trn_ntwk_pathlink/Path With Ford
+OS/NGD/lnd_fts_landpoint/Boulder
+OS/NGD/lnd_fts_landpoint/Coniferous Tree
+OS/NGD/lnd_fts_landpoint/Coniferous Tree As Boundary Marker
+OS/NGD/lnd_fts_landpoint/Fossil Tree
+OS/NGD/lnd_fts_landpoint/Non-Coniferous Tree
+OS/NGD/lnd_fts_landpoint/Non-Coniferous Tree As Boundary Marker
+OS/NGD/lnd_fts_landpoint/Rock
+OS/NGD/lnd_fts_landpoint/Tree Stump
+OS/Zoomstack/Names/Local/Greenspace:1/label/Greenspace Local
+OS/Zoomstack/Names/Local/Sites/label/Sites Local
+OS/Zoomstack/Names/Local/Landform:1/label/Landform Local
+OS/Zoomstack/Names/District/Landform:2/label/Landform District
+OS/Zoomstack/Names/District/Landcover:2/label/Landcover District
+OS/Zoomstack/Names/Local/Landcover:3/label/Landcover Local
+OS/Zoomstack/Names/District/Water:2/label/Water District
+OS/Zoomstack/Names/Local/Water:1/label/Water Local
+OS/Zoomstack/Names/District/Woodland:1/label/Woodland District
+OS/Zoomstack/Names/Local/Woodland:2/label/Woodland Local
+OS/Zoomstack/Roads/label/Local Road 2800-22400
+OS/Zoomstack/Roads/label/Local Road 22400-44800
+OS/Zoomstack/Railway_stations/label/Station names 22400-89600
+OS/Zoomstack/Roads/label/Minor Road 2800-22400
+OS/Zoomstack/Railway_stations/label/Station names 2800-22400
+OS/Zoomstack/Roads/label/Minor Road 22400-89600
+OS/Zoomstack/Names/Local/Small Settlement/label/Small Settlement Local
+OS/Zoomstack/Names/Regional/Landcover:1/label/Landcover Regional
+OS/Zoomstack/Names/Local/Hamlet (Local)/label/Hamlet Local
+OS/Zoomstack/Names/District/Hamlet:1/label/Hamlet District
+OS/Zoomstack/Names/Regional/Hamlet:2/label/Hamlet Regional
+OS/Zoomstack/Names/Local/Suburban Area:1/label/Suburban Local
+OS/Zoomstack/Names/Regional/Suburban Area:3/label/Suburban Regional
+OS/Zoomstack/Names/District/Suburban Area:2/label/Suburban District
+OS/Zoomstack/Roads/label/A & B Road 2800-11200
+OS/Zoomstack/Roads/label/A & B Road 11200-22400
+OS/Zoomstack/Roads/label/A & B Road 22400-358400
+OS/Zoomstack/Names/Local/Village:2/label/Village Local
+OS/Zoomstack/Roads/label/A & B Road Name 2800-22400
+OS/Zoomstack/Names/District/Village:3/label/Village District
+OS/Zoomstack/Roads/label/A & B Road Name 22400-89600
+OS/Zoomstack/Names/Regional/Village:1/label/Village Regional
+OS/Zoomstack/Airports/label/Airport names 22400-179200
+OS/Zoomstack/Airports/label/Airport names 2800-22400
+OS/Zoomstack/Names/District/National Park:2/label/National Park District
+OS/Zoomstack/Names/Local/Motorway Junctions/label/Motorway Junction Local
+OS/Zoomstack/Names/Local/Town:4/label/Town Local
+OS/Zoomstack/Names/District/Town:1/label/Town District
+OS/Zoomstack/Names/Regional/Town:2/label/Town Regional
+OS/Zoomstack/Names/National/Town:3/label/Town National
+OS/Zoomstack/Names/Regional/National Park:3/label/National Park Regional
+OS/Zoomstack/Names/National/National Park:1/label/National Park National
+OS/Zoomstack/Names/Local/City:4/label/City Local
+OS/Zoomstack/Roads/label/Primary 2800-22400
+OS/Zoomstack/Names/District/City:1/label/City District
+OS/Zoomstack/Roads/label/Primary 22400-179200
+OS/Zoomstack/Names/Regional/City:3/label/City Regional
+OS/Zoomstack/Roads/label/Primary 179200-716800
+OS/Zoomstack/Names/National/City:2/label/City National
+OS/Zoomstack/Roads/label/Primary Name 2800-44800
+OS/Zoomstack/Names/Local/Capital:2/label/Capital Local
+OS/Zoomstack/Names/District/Capital:1/label/Capital District
+OS/Zoomstack/Names/Regional/Capital:4/label/Capital Regional
+OS/Zoomstack/Names/National/Capital:3/label/Capital National
+OS/Zoomstack/Roads/label/Motorway 2800-22400
+OS/Zoomstack/Names/National/Country/label/Country National
+OS/Zoomstack/Roads/label/Motorway 22400-179200
+OS/Zoomstack/Roads/label/Motorway 179200-2867200
+OS/NGD/gnm_fts_namedpoint/label/Water text
+OS/NGD/wtr_fts_waterpoint/label/Class 1
+OS/NGD/trn_ntwk_path/label/Class 1
+OS/NGD/trn_ntwk_road/label/Class 1
+OS/NGD/str_fts_structure/label/Class 1
+OS/NGD/str_fts_structure/label/Class 1/point
+OS/NGD/wtr_ntwk_waterlinkset/label/Class 1
+OS/Zoomstack/Names/National/Country/label/Country National 1:5.7m+
+OS/Zoomstack/Names/National/Capital:3/label/Capital National 1:5.7m+
+OS/NGD/lnd_fts_landpoint/label/Fossil tree labels
+OS/NGD/lus_fts_site/label/Class 1
+OS/NGD/gnm_fts_namedpoint/label/Manmade features text
+OS/NGD/gnm_fts_namedpoint/label/Natural features text

@@ -395,7 +395,8 @@
     <div class="style-box">
       <label for="style-select">Style:</label>
       <select id="style-select">
-        <option value="ngd_monochrome_style">NGD Monochrome</option>
+        <option value="ngd_monochrome_style">Monochrome</option>
+        <option value="ngd_outline_style">Outline</option>
       </select>
       <div class="style-url-group">
         <label for="style-url">Style URL:</label>
@@ -433,13 +434,18 @@
       let [ resource, config ] = args;
       let response = await originalFetch(resource, config);
       // Only patch style JSON fetches for ngd_monochrome_style
-      if (!response.url.includes('ngd_monochrome_style'))
+      if (!response.url.includes('ngd_monochrome_style') &&  !response.url.includes('ngd_outline_style'))
         return response;
       const json = () =>
         response.clone().json().then((data) => {
           if (data.sources && data.sources[collectionId]) {
+            let url = data.sources[collectionId].url;
+            // Remove any existing ?key=... or &key=... from the URL
+            url = url.replace(/[?&]key=[^&#]*$/, '');
+            // Also remove ?key=... if it's in the middle (before /{z}/{y}/{x})
+            url = url.replace(/[?&]key=[^&#]*([/?])/, '$1');
             data.sources[collectionId].tiles = [
-              `${data.sources[collectionId].url}/{z}/{y}/{x}?key=${apiKey}`
+              `${url}/{z}/{y}/{x}?key=${apiKey}`
             ];
             delete data.sources[collectionId].url;
           }
@@ -478,9 +484,9 @@
       return urlParams.get(name) || defaultValue;
     }
 
-    // Load layer IDs from layer_ids.txt
+    // Load layer IDs from static/layer_ids_ngd.txt
     let LAYER_IDS = [];
-    fetch('layer_ids_ngd.txt')
+    fetch('/static/layer_ids_ngd.txt')
       .then(r => r.text())
       .then(txt => {
         LAYER_IDS = txt.split('\n').filter(Boolean);
