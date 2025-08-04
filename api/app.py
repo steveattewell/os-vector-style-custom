@@ -248,12 +248,34 @@ def root():
 @app.route('/outline_style')
 def outline_style():
     restyle_param = request.args.get('restyle', None)
-    if restyle_param:
+    hide_param = request.args.get('hide', None)
+    
+    if restyle_param or hide_param:
         try:
-            restyle_ops = json.loads(unquote(restyle_param))
-            result = apply_restyles(style_template_outline, restyle_ops)
-        except Exception:
-            return Response("Invalid restyle parameter", status=400)
+            style_json = json.loads(style_template_outline)
+            # Apply hiding first
+            if hide_param:
+                hide_ops = json.loads(unquote(hide_param))
+                for op in hide_ops:
+                    target_layer = op['target_layer']
+                    target_terms = [t.strip().lower() for t in target_layer.split(';') if t.strip()]
+                    for layer in style_json.get("layers", []):
+                        layer_id = str(layer.get("id", "")).lower()
+                        if any(term in layer_id for term in target_terms):
+                            if "layout" not in layer:
+                                layer["layout"] = {}
+                            layer["layout"]["visibility"] = "none"
+            # Then apply styling
+            if restyle_param:
+                restyle_ops = json.loads(unquote(restyle_param))
+                for op in restyle_ops:
+                    bg = op.get('background_colour', '255,255,255')
+                    fg = op.get('foreground_colour', '0,0,0')
+                    target = op.get('target_layer', None)
+                    style_json = json.loads(restyle_template(json.dumps(style_json), bg, fg, target))
+            result = json.dumps(style_json)
+        except Exception as e:
+            return Response(f"Invalid parameter: {str(e)}", status=400)
     else:
         bg_colour = request.args.get('background_colour', '255,255,255')
         fg_colour = request.args.get('foreground_colour', '0,0,0')
@@ -264,12 +286,34 @@ def outline_style():
 @app.route('/open_zoomstack_outdoor_style')
 def open_zoomstack_outdoor_style():
     restyle_param = request.args.get('restyle', None)
-    if restyle_param:
+    hide_param = request.args.get('hide', None)
+    
+    if restyle_param or hide_param:
         try:
-            restyle_ops = json.loads(unquote(restyle_param))
-            result = apply_restyles(style_template_open_zoomstack_outdoor, restyle_ops)
-        except Exception:
-            return Response("Invalid restyle parameter", status=400)
+            style_json = json.loads(style_template_open_zoomstack_outdoor)
+            # Apply hiding first
+            if hide_param:
+                hide_ops = json.loads(unquote(hide_param))
+                for op in hide_ops:
+                    target_layer = op['target_layer']
+                    target_terms = [t.strip().lower() for t in target_layer.split(';') if t.strip()]
+                    for layer in style_json.get("layers", []):
+                        layer_id = str(layer.get("id", "")).lower()
+                        if any(term in layer_id for term in target_terms):
+                            if "layout" not in layer:
+                                layer["layout"] = {}
+                            layer["layout"]["visibility"] = "none"
+            # Then apply styling
+            if restyle_param:
+                restyle_ops = json.loads(unquote(restyle_param))
+                for op in restyle_ops:
+                    bg = op.get('background_colour', '255,255,255')
+                    fg = op.get('foreground_colour', '0,0,0')
+                    target = op.get('target_layer', None)
+                    style_json = json.loads(restyle_template(json.dumps(style_json), bg, fg, target))
+            result = json.dumps(style_json)
+        except Exception as e:
+            return Response(f"Invalid parameter: {str(e)}", status=400)
     else:
         bg_colour = request.args.get('background_colour', '255,255,255')
         fg_colour = request.args.get('foreground_colour', '0,0,0')
@@ -281,12 +325,34 @@ def open_zoomstack_outdoor_style():
 @app.route('/shaded_style')
 def shaded_style():
     restyle_param = request.args.get('restyle', None)
-    if restyle_param:
+    hide_param = request.args.get('hide', None)
+    
+    if restyle_param or hide_param:
         try:
-            restyle_ops = json.loads(unquote(restyle_param))
-            result = apply_restyles(style_template_shaded, restyle_ops)
-        except Exception:
-            return Response("Invalid restyle parameter", status=400)
+            style_json = json.loads(style_template_shaded)
+            # Apply hiding first
+            if hide_param:
+                hide_ops = json.loads(unquote(hide_param))
+                for op in hide_ops:
+                    target_layer = op['target_layer']
+                    target_terms = [t.strip().lower() for t in target_layer.split(';') if t.strip()]
+                    for layer in style_json.get("layers", []):
+                        layer_id = str(layer.get("id", "")).lower()
+                        if any(term in layer_id for term in target_terms):
+                            if "layout" not in layer:
+                                layer["layout"] = {}
+                            layer["layout"]["visibility"] = "none"
+            # Then apply styling
+            if restyle_param:
+                restyle_ops = json.loads(unquote(restyle_param))
+                for op in restyle_ops:
+                    bg = op.get('background_colour', '255,255,255')
+                    fg = op.get('foreground_colour', '0,0,0')
+                    target = op.get('target_layer', None)
+                    style_json = json.loads(restyle_template(json.dumps(style_json), bg, fg, target))
+            result = json.dumps(style_json)
+        except Exception as e:
+            return Response(f"Invalid parameter: {str(e)}", status=400)
     else:
         bg_colour = request.args.get('background_colour', '255,255,255')
         fg_colour = request.args.get('foreground_colour', '0,0,0')
@@ -297,12 +363,34 @@ def shaded_style():
 @app.route('/dark_style')
 def dark_style():
     restyle_param = request.args.get('restyle', None)
-    if restyle_param:
+    hide_param = request.args.get('hide', None)
+    
+    if restyle_param or hide_param:
         try:
-            restyle_ops = json.loads(unquote(restyle_param))
-            result = apply_restyles(style_template_dark, restyle_ops)
-        except Exception:
-            return Response("Invalid restyle parameter", status=400)
+            style_json = json.loads(style_template_dark)
+            # Apply hiding first
+            if hide_param:
+                hide_ops = json.loads(unquote(hide_param))
+                for op in hide_ops:
+                    target_layer = op['target_layer']
+                    target_terms = [t.strip().lower() for t in target_layer.split(';') if t.strip()]
+                    for layer in style_json.get("layers", []):
+                        layer_id = str(layer.get("id", "")).lower()
+                        if any(term in layer_id for term in target_terms):
+                            if "layout" not in layer:
+                                layer["layout"] = {}
+                            layer["layout"]["visibility"] = "none"
+            # Then apply styling
+            if restyle_param:
+                restyle_ops = json.loads(unquote(restyle_param))
+                for op in restyle_ops:
+                    bg = op.get('background_colour', '255,255,255')
+                    fg = op.get('foreground_colour', '0,0,0')
+                    target = op.get('target_layer', None)
+                    style_json = json.loads(restyle_template(json.dumps(style_json), bg, fg, target))
+            result = json.dumps(style_json)
+        except Exception as e:
+            return Response(f"Invalid parameter: {str(e)}", status=400)
     else:
         bg_colour = request.args.get('background_colour', '255,255,255')
         fg_colour = request.args.get('foreground_colour', '0,0,0')
@@ -313,12 +401,34 @@ def dark_style():
 @app.route('/ngd_monochrome_style')
 def ngd_monochrome_style():
     restyle_param = request.args.get('restyle', None)
-    if restyle_param:
+    hide_param = request.args.get('hide', None)
+    
+    if restyle_param or hide_param:
         try:
-            restyle_ops = json.loads(unquote(restyle_param))
-            result = apply_restyles(style_template_ngd_monochrome, restyle_ops)
-        except Exception:
-            return Response("Invalid restyle parameter", status=400)
+            style_json = json.loads(style_template_ngd_monochrome)
+            # Apply hiding first
+            if hide_param:
+                hide_ops = json.loads(unquote(hide_param))
+                for op in hide_ops:
+                    target_layer = op['target_layer']
+                    target_terms = [t.strip().lower() for t in target_layer.split(';') if t.strip()]
+                    for layer in style_json.get("layers", []):
+                        layer_id = str(layer.get("id", "")).lower()
+                        if any(term in layer_id for term in target_terms):
+                            if "layout" not in layer:
+                                layer["layout"] = {}
+                            layer["layout"]["visibility"] = "none"
+            # Then apply styling
+            if restyle_param:
+                restyle_ops = json.loads(unquote(restyle_param))
+                for op in restyle_ops:
+                    bg = op.get('background_colour', '255,255,255')
+                    fg = op.get('foreground_colour', '0,0,0')
+                    target = op.get('target_layer', None)
+                    style_json = json.loads(restyle_template(json.dumps(style_json), bg, fg, target))
+            result = json.dumps(style_json)
+        except Exception as e:
+            return Response(f"Invalid parameter: {str(e)}", status=400)
     else:
         bg_colour = request.args.get('background_colour', '255,255,255')
         fg_colour = request.args.get('foreground_colour', '0,0,0')
@@ -329,12 +439,34 @@ def ngd_monochrome_style():
 @app.route('/ngd_base_style')
 def ngd_base_style():
     restyle_param = request.args.get('restyle', None)
-    if restyle_param:
+    hide_param = request.args.get('hide', None)
+    
+    if restyle_param or hide_param:
         try:
-            restyle_ops = json.loads(unquote(restyle_param))
-            result = apply_restyles(style_template_ngd_base, restyle_ops)
-        except Exception:
-            return Response("Invalid restyle parameter", status=400)
+            style_json = json.loads(style_template_ngd_base)
+            # Apply hiding first
+            if hide_param:
+                hide_ops = json.loads(unquote(hide_param))
+                for op in hide_ops:
+                    target_layer = op['target_layer']
+                    target_terms = [t.strip().lower() for t in target_layer.split(';') if t.strip()]
+                    for layer in style_json.get("layers", []):
+                        layer_id = str(layer.get("id", "")).lower()
+                        if any(term in layer_id for term in target_terms):
+                            if "layout" not in layer:
+                                layer["layout"] = {}
+                            layer["layout"]["visibility"] = "none"
+            # Then apply styling
+            if restyle_param:
+                restyle_ops = json.loads(unquote(restyle_param))
+                for op in restyle_ops:
+                    bg = op.get('background_colour', '255,255,255')
+                    fg = op.get('foreground_colour', '0,0,0')
+                    target = op.get('target_layer', None)
+                    style_json = json.loads(restyle_template(json.dumps(style_json), bg, fg, target))
+            result = json.dumps(style_json)
+        except Exception as e:
+            return Response(f"Invalid parameter: {str(e)}", status=400)
     else:
         bg_colour = request.args.get('background_colour', '255,255,255')
         fg_colour = request.args.get('foreground_colour', '0,0,0')

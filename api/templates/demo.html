@@ -179,7 +179,7 @@
     button:hover {
       background: #3d6ef4;
     }
-    #add-style-btn{
+    .layer-button{
       margin-top: 16px;
     }
    .drag-handle{
@@ -201,6 +201,14 @@
       align-items: center;
       justify-content: center;
       line-height: 1;
+    }
+
+    .inactive .material-symbols-outlined{
+      color:#888;
+    }
+    button.layer-button .material-symbols-outlined{
+      color:#fff;
+      margin-right: 8px;
     }
     .drag-handle {
       width: 24px;
@@ -325,7 +333,7 @@
     color: #1c56f6;
 }
 
-    .popup-copy-btn {
+    .little-btn {
       font-size: 18px !important;
       cursor: pointer;
       color: #1c56f6;
@@ -343,12 +351,12 @@
 
 
 
-    .popup-copy-btn:hover {
+    .little-btn:hover {
       background: #eaf0fe !important;
     }
 
-    .popup-copy-btn:active,
-    .popup-copy-btn.copied {
+    .little-btn:active,
+    .little-btn.copied {
       background-color: #1c56f6 !important;
       color:#fff !important;
     }
@@ -416,7 +424,16 @@
     <div id="styling-options-list">
       <!-- Styling option boxes will be inserted here -->
     </div>
-    <button id="add-style-btn" type="button">Add styling layer</button>
+    <div style="display: flex; gap: 16px;">
+      <div style="display: flex; gap: 8px;">
+        <button class="layer-button" id="add-style-btn" type="button"><span class="material-symbols-outlined">
+format_paint
+</span>Paint something</button>
+        <button class="layer-button" id="add-hide-btn" type="button"><span class="material-symbols-outlined">
+visibility_off
+</span>Hide something</button>
+      </div>
+      </div>
   </form>
   <div id="map"></div>
   <!-- Add a single global autocomplete-list element -->
@@ -477,13 +494,14 @@
     // Reference to the global autocomplete list
     const globalAutocompleteList = document.getElementById('global-autocomplete-list');
 
-    function createStylingBox(data = {}) {
+    function createStylingBox(data = {}, isHiding = false) {
       const idx = Date.now() + Math.floor(Math.random()*10000);
       const fg = data.foreground_colour || "#1c56f6";
       const bg = data.background_colour || "#ffffff";
       const target = data.target_layer || "";
       const box = document.createElement('div');
       box.className = 'styling-options-box';
+      box.dataset.isHiding = isHiding;
       box.dataset.idx = idx;
 
       // Use Google Material Symbols for drag handle
@@ -491,16 +509,18 @@
         <span class="drag-handle" title="Drag to reorder" tabindex="0" aria-label="Drag to reorder">
           <span class="material-symbols-outlined">drag_indicator</span>
         </span>
-        <button type="button" class="visibility-toggle-btn active" title="Toggle visibility" aria-label="Toggle visibility">
-          <span class="material-symbols-outlined visibility-icon">visibility</span>
+        <button type="button" class="visibility-toggle-btn active" title="Toggle visibility" aria-label="Toggle ${isHiding ? 'visibility' : 'paint'}">
+          <span class="material-symbols-outlined visibility-icon">${isHiding ? 'visibility_off' : 'format_paint'}</span>
         </button>
+        ${!isHiding ? `
         <input type="color" id="foreground-picker-${idx}" class="foreground-picker" value="${fg}" />
         <div class="color-gradient-preview" style=""></div>
         <input type="color" id="background-picker-${idx}" class="background-picker" value="${bg}" />
+        ` : ''}
         <span class="target-layer-autocomplete-wrap">
           <input type="text" id="target-layer-${idx}" class="target-layer" autocomplete="off" placeholder="e.g. CartographicText;label;name" value="${target}" />
         </span>
-        <button type="button" class="remove-style-btn secondary" title="Remove this styling option">
+        <button type="button" class="remove-style-btn secondary" title="Remove this ${isHiding ? 'hiding' : 'styling'} option">
           <span class="material-symbols-outlined" style="color:#1C56F6;">close</span>
         </button>
       `;
@@ -532,10 +552,14 @@
       }
       const throttledUpdateMapStyleAndUrl = throttle(updateMapStyleAndUrl, 1000);
 
-      // Use 'input' event for live updates while dragging in color picker
-      box.querySelector('.foreground-picker').addEventListener('input', throttledUpdateMapStyleAndUrl);
-      box.querySelector('.background-picker').addEventListener('input', throttledUpdateMapStyleAndUrl);
+      // Add event listeners
       box.querySelector('.target-layer').addEventListener('input', updateMapStyleAndUrl);
+      
+      if (!isHiding) {
+        // Only add color picker events for styling boxes
+        box.querySelector('.foreground-picker').addEventListener('input', throttledUpdateMapStyleAndUrl);
+        box.querySelector('.background-picker').addEventListener('input', throttledUpdateMapStyleAndUrl);
+      }
 
       // Prevent drag when interacting with inputs
       const inputs = box.querySelectorAll('input,button');
@@ -701,17 +725,19 @@
         setTimeout(closeAutocomplete, 150);
       });
 
-      // Gradient preview logic
-      const fgPicker = box.querySelector('.foreground-picker');
-      const bgPicker = box.querySelector('.background-picker');
-      const gradDiv = box.querySelector('.color-gradient-preview');
-      function updateGradient() {
-        gradDiv.style.background = `linear-gradient(to right, ${fgPicker.value}, ${bgPicker.value})`;
+      if (!isHiding) {
+        // Gradient preview logic - only for styling boxes
+        const fgPicker = box.querySelector('.foreground-picker');
+        const bgPicker = box.querySelector('.background-picker');
+        const gradDiv = box.querySelector('.color-gradient-preview');
+        function updateGradient() {
+          gradDiv.style.background = `linear-gradient(to right, ${fgPicker.value}, ${bgPicker.value})`;
+        }
+        fgPicker.addEventListener('input', updateGradient);
+        bgPicker.addEventListener('input', updateGradient);
+        // Initial draw
+        updateGradient();
       }
-      fgPicker.addEventListener('input', updateGradient);
-      bgPicker.addEventListener('input', updateGradient);
-      // Initial draw
-      updateGradient();
 
       // --- Visibility toggle logic ---
       const visibilityBtn = box.querySelector('.visibility-toggle-btn');
@@ -720,10 +746,10 @@
         const isActive = box.classList.toggle('inactive');
         if (box.classList.contains('inactive')) {
           visibilityBtn.classList.remove('active');
-          visibilityIcon.textContent = 'visibility_off';
+          visibilityIcon.textContent = box.dataset.isHiding === 'true' ? 'visibility_off' : 'format_paint';
         } else {
           visibilityBtn.classList.add('active');
-          visibilityIcon.textContent = 'visibility';
+          visibilityIcon.textContent = box.dataset.isHiding === 'true' ? 'visibility_off' : 'format_paint';
         }
         updateMapStyleAndUrl();
       });
@@ -733,33 +759,52 @@
 
     function getStylingOptions(onlyActive = false) {
       const boxes = document.querySelectorAll('.styling-options-box');
-      const arr = [];
+              const arr = [];
+        const hideArr = [];
       boxes.forEach(box => {
         if (onlyActive && box.classList.contains('inactive')) return;
-        const fg = box.querySelector('.foreground-picker').value;
-        const bg = box.querySelector('.background-picker').value;
         const target = box.querySelector('.target-layer').value;
-        arr.push({
-          foreground_colour: hexToRgbString(fg),
-          background_colour: hexToRgbString(bg),
-          target_layer: target
-        });
+        if (box.dataset.isHiding === 'true') {
+          hideArr.push({
+            target_layer: target
+          });
+        } else {
+          const fg = box.querySelector('.foreground-picker').value;
+          const bg = box.querySelector('.background-picker').value;
+          arr.push({
+            foreground_colour: hexToRgbString(fg),
+            background_colour: hexToRgbString(bg),
+            target_layer: target
+          });
+        }
       });
-      return arr;
+      return { styling: arr, hiding: hideArr };
     }
 
     function getStyleUrl() {
       const styleType = document.getElementById('style-select').value;
-      const stylingOptions = getStylingOptions(true); // Only active
+      const { styling, hiding } = getStylingOptions(true); // Only active
       let url = `/${styleType}`;
-      if (stylingOptions.length === 1) {
-        // Backward compatible single styling
-        const opt = stylingOptions[0];
-        url += `?foreground_colour=${opt.foreground_colour}&background_colour=${opt.background_colour}&target_layer=${encodeURIComponent(opt.target_layer)}`;
-      } else if (stylingOptions.length > 1) {
-        url += `?restyle=${encodeURIComponent(JSON.stringify(stylingOptions))}`;
+      
+      const params = new URLSearchParams();
+      
+      if (styling.length === 1 && hiding.length === 0) {
+        // Only use backward compatible format if there's a single styling layer and no hiding layers
+        const opt = styling[0];
+        params.set('foreground_colour', opt.foreground_colour);
+        params.set('background_colour', opt.background_colour);
+        params.set('target_layer', opt.target_layer);
+      } else if (styling.length > 0) {
+        // Use JSON format if we have any hiding layers or multiple styling layers
+        params.set('restyle', JSON.stringify(styling));
       }
-      return url;
+      
+      if (hiding.length > 0) {
+        params.set('hide', JSON.stringify(hiding));
+      }
+      
+      const queryString = params.toString();
+      return queryString ? `${url}?${queryString}` : url;
     }
 
     function getStyleUrlWithOrigin() {
@@ -769,10 +814,10 @@
 
     function updateUrlQuery(extraParams = {}) {
       const styleType = document.getElementById('style-select').value;
-      const stylingOptions = getStylingOptions(true); // Only active
+      const { styling, hiding } = getStylingOptions(true); // Only active
       let params;
-      if (stylingOptions.length === 1) {
-        const opt = stylingOptions[0];
+      if (styling.length === 1 && hiding.length === 0) {
+        const opt = styling[0];
         params = new URLSearchParams({
           style: styleType,
           foreground_colour: opt.foreground_colour,
@@ -783,9 +828,14 @@
       } else {
         params = new URLSearchParams({
           style: styleType,
-          restyle: JSON.stringify(stylingOptions),
           ...extraParams
         });
+        if (styling.length > 0) {
+          params.set('restyle', JSON.stringify(styling));
+        }
+        if (hiding.length > 0) {
+          params.set('hide', JSON.stringify(hiding));
+        }
       }
       const newUrl = `${window.location.pathname}?${params.toString()}`;
       window.history.replaceState({}, '', newUrl);
@@ -889,13 +939,24 @@
     }
 
     document.getElementById('add-style-btn').addEventListener('click', function() {
-      const box = createStylingBox();
+      const box = createStylingBox({}, false);
+      document.getElementById('styling-options-list').appendChild(box);
+      updateMapStyleAndUrl();
+    });
+
+    document.getElementById('add-hide-btn').addEventListener('click', function() {
+      const box = createStylingBox({}, true);
       document.getElementById('styling-options-list').appendChild(box);
       updateMapStyleAndUrl();
     });
 
     window.addEventListener('DOMContentLoaded', () => {
       const styleType = getQueryParam('style', 'outline_style');
+      document.getElementById('style-select').value = styleType;
+      const list = document.getElementById('styling-options-list');
+      list.innerHTML = '';
+
+      // Handle restyle boxes (styling)
       let restyle = getQueryParam('restyle', null);
       let stylingOptions = [];
       if (restyle) {
@@ -907,11 +968,13 @@
         const fg = getQueryParam('foreground_colour', '28,86,246').split(',');
         const bg = getQueryParam('background_colour', '255,255,255').split(',');
         const targetLayer = getQueryParam('target_layer', '');
-        stylingOptions = [{
-          foreground_colour: `#${(+fg[0]).toString(16).padStart(2,'0')}${(+fg[1]).toString(16).padStart(2,'0')}${(+fg[2]).toString(16).padStart(2,'0')}`,
-          background_colour: `#${(+bg[0]).toString(16).padStart(2,'0')}${(+bg[1]).toString(16).padStart(2,'0')}${(+bg[2]).toString(16).padStart(2,'0')}`,
-          target_layer: targetLayer
-        }];
+        if (fg.length === 3 || bg.length === 3 || targetLayer) {
+          stylingOptions = [{
+            foreground_colour: `#${(+fg[0]).toString(16).padStart(2,'0')}${(+fg[1]).toString(16).padStart(2,'0')}${(+fg[2]).toString(16).padStart(2,'0')}`,
+            background_colour: `#${(+bg[0]).toString(16).padStart(2,'0')}${(+bg[1]).toString(16).padStart(2,'0')}${(+bg[2]).toString(16).padStart(2,'0')}`,
+            target_layer: targetLayer
+          }];
+        }
       } else {
         // Convert rgb strings to hex for color pickers
         stylingOptions = stylingOptions.map(opt => ({
@@ -920,12 +983,25 @@
           target_layer: opt.target_layer || ""
         }));
       }
-      document.getElementById('style-select').value = styleType;
-      const list = document.getElementById('styling-options-list');
-      list.innerHTML = '';
+
+      // Create styling boxes
       stylingOptions.forEach(opt => {
-        list.appendChild(createStylingBox(opt));
+        list.appendChild(createStylingBox(opt, false));
       });
+
+      // Handle hide boxes
+      const hide = getQueryParam('hide', null);
+      if (hide) {
+        try {
+          const hideOptions = JSON.parse(hide);
+          hideOptions.forEach(opt => {
+            list.appendChild(createStylingBox({ target_layer: opt.target_layer }, true));
+          });
+        } catch (e) {
+          console.error('Failed to parse hide param', e);
+        }
+      }
+
       updateMapStyleAndUrl();
     });
 
@@ -951,7 +1027,10 @@
             ${layerIds.map(id => `
               <div class="popup-layer-id-row">
                 <div class="popup-layer-id" data-layer-id="${id}">${id}</div>
-                <span class="popup-copy-btn material-symbols-outlined"
+                <span class="popup-hide-btn little-btn material-symbols-outlined"
+                      title="Hide this layer"
+                      data-layer-id="${id}">visibility_off</span>
+                <span class="popup-copy-btn little-btn material-symbols-outlined"
                       title="Copy layer name"
                       data-layer-id="${id}">content_copy</span>
               </div>
@@ -963,12 +1042,31 @@
             .setHTML(html)
             .addTo(map);
 
-          // Add click handler for each layer id in the popup
+          // Add click handlers for popup buttons
           setTimeout(() => {
+            // Handle hide button clicks
+            document.querySelectorAll('.popup-hide-btn').forEach(btn => {
+              btn.addEventListener('click', function(ev) {
+                ev.stopPropagation();
+                const layerId = this.getAttribute('data-layer-id');
+                // Create new hiding box
+                const box = createStylingBox({
+                  target_layer: layerId
+                }, true);
+                document.getElementById('styling-options-list').appendChild(box);
+                updateMapStyleAndUrl();
+                // Scroll new box into view
+                box.scrollIntoView({behavior: "smooth", block: "center"});
+                // Close popup
+                popup.remove();
+              });
+            });
+            
+            // Handle layer id clicks for styling
             document.querySelectorAll('.popup-layer-id').forEach(el => {
               el.addEventListener('click', function(ev) {
-                // Prevent click if copy icon was clicked
-                if (ev.target.classList.contains('popup-copy-btn')) return;
+                // Prevent click if icon buttons were clicked
+                if (ev.target.classList.contains('popup-copy-btn') || ev.target.classList.contains('popup-hide-btn')) return;
                 const layerId = this.getAttribute('data-layer-id');
                 // Generate a random dark color for foreground and a light color of same hue for background
                 function randomDarkAndLightPair() {
